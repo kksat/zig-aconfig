@@ -39,6 +39,7 @@
             .path = "../zig-adoc",
         },
     },
+    // The docs directory is included for embedding/parity guides.
     // Specifies the set of files and directories that are included in this package.
     // Only files and directories listed here are included in the `hash`
     // that is computed for this package. Only files listed here will remain on disk
@@ -51,6 +52,7 @@
         "build.zig.zon",
         "src",
         "test",
+        "docs",
         "LICENSE",
         "README.md",
     },
