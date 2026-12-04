@@ -1,0 +1,7 @@
+# Pinned reference environment for the parity comparison
+# (see tools/setup-compare-env.sh).
+#
+# ansible-core is the parity reference (base.yml definitions, dump
+# semantics). jinja2 is pinned with it.
+ansible-core==2.22.0
+jinja2==3.1.6

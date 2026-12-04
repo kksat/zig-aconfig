@@ -110,6 +110,8 @@ pub const Error = error{
     InvalidChoice,
     Required,
     WriteFailed,
+    /// A named plugin file failed to tokenize (ansible-config crashes).
+    InvalidPython,
 };
 
 /// Settings whose `changed` flag is forced off for --only-changed.
@@ -391,7 +393,10 @@ fn collectRefs(m: *Manager, opts: Options, ptype: PluginType) Error![]plugins_mo
     var refs: std.ArrayList(plugins_mod.PluginRef) = .empty;
     if (opts.args.len > 0) {
         for (opts.args) |arg| {
-            const ref = plugins_mod.resolveArg(a, m.io, m, opts.registry.?, ptype, arg) catch null;
+            const ref = plugins_mod.resolveArg(a, m.io, m, opts.registry.?, ptype, arg) catch |e| switch (e) {
+                error.OutOfMemory => return error.OutOfMemory,
+                error.InvalidPython => return error.InvalidPython,
+            };
             if (ref) |r| refs.append(a, r) catch return error.OutOfMemory;
         }
         // Same-path refs adopt the last get's names.

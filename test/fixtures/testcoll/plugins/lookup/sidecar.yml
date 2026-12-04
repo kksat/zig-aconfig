@@ -1,0 +1,10 @@
+DOCUMENTATION: |
+    name: sidecar
+    description: Sidecar-documented plugin. ansible-config reads config
+      defs only from the module DOCUMENTATION, so this plugin has no
+      config entries.
+    options:
+      sidecar_opt:
+        description: Only visible to ansible-doc, not ansible-config.
+        type: string
+        default: sidecar

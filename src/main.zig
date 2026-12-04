@@ -78,6 +78,10 @@ pub fn main(init: std.process.Init) !void {
             std.debug.print("error: invalid configuration value\n", .{});
             std.process.exit(4);
         },
+        error.InvalidPython => {
+            std.debug.print("[ERROR]: Unexpected Exception, this is probably a bug: unterminated string literal\n", .{});
+            std.process.exit(4);
+        },
         else => return e,
     };
 }

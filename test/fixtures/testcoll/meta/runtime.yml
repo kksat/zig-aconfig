@@ -1,0 +1,9 @@
+---
+plugin_routing:
+  lookup:
+    old:
+      redirect: aconfig_test.testcoll.full
+    removed:
+      tombstone:
+        removal_version: 3.0.0
+        warning_text: removed lookup, use full instead

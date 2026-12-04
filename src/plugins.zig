@@ -50,6 +50,49 @@ fn pluginPathSetting(ptype: PluginType) ?[]const u8 {
     };
 }
 
+/// The loader `class_name` per configurable type; a plugin file must
+/// define this class (ansible's `getattr(module, class_name)` /
+/// `issubclass` check — approximated statically).
+pub fn className(ptype: PluginType) []const u8 {
+    return switch (ptype) {
+        .become => "BecomeModule",
+        .cache => "CacheModule",
+        .callback => "CallbackModule",
+        .cliconf => "Cliconf",
+        .connection => "Connection",
+        .httpapi => "HttpApi",
+        .inventory => "InventoryModule",
+        .lookup => "LookupModule",
+        .netconf => "Netconf",
+        .shell => "ShellModule",
+        .vars => "VarsModule",
+        else => "",
+    };
+}
+
+/// True when the python source defines `class <ClassName>` (the loader's
+/// validity gate; a missing class means the plugin is skipped).
+pub fn definesClass(source: []const u8, ptype: PluginType) bool {
+    const cname = className(ptype);
+    if (cname.len == 0) return true;
+    var rest = source;
+    while (std.mem.indexOf(u8, rest, "class ")) |idx| {
+        const after = rest[idx + 6 ..];
+        if (std.mem.startsWith(u8, after, cname)) {
+            const end = after[cname.len..];
+            if (end.len == 0 or !(std.ascii.isAlphanumeric(end[0]) or end[0] == '_')) return true;
+        }
+        rest = after;
+    }
+    return false;
+}
+
+/// Tokenize-level python failure text (unterminated string literal etc):
+/// ansible-config crashes on such files when named explicitly.
+pub fn pythonTokenizeError(a: Allocator, source: []const u8) ?[]const u8 {
+    return adoc.pydoc.scanTokenizeError(a, source);
+}
+
 pub const PluginRef = struct {
     /// `_load_name`: file basename for enumerated plugins, the full python
     /// module name (`ansible_collections.<ns>.<col>.plugins.<type>.<name>`)
@@ -153,12 +196,12 @@ pub fn resolveArg(
     registry: *Registry,
     ptype: PluginType,
     arg: []const u8,
-) error{OutOfMemory}!?PluginRef {
+) error{ OutOfMemory, InvalidPython }!?PluginRef {
     if (std.mem.indexOfScalar(u8, arg, '.') != null) {
         // FQCN: collection loader resolution.
         const result = registry.resolve(ptype, arg) catch return null;
-        const fqcn = result.fqcn;
-        const module = try pythonModuleName(a, ptype, fqcn);
+        const module = try pythonModuleName(a, ptype, result.fqcn);
+        try checkLoadable(a, io, result.path);
         return .{ .load_name = module, .final_name = module, .path = result.path };
     }
 
@@ -166,12 +209,25 @@ pub fn resolveArg(
     // last-chance ansible.builtin.<name> fqcn resolution.
     const refs = try enumerate(a, io, m, ptype);
     for (refs) |ref| {
-        if (std.mem.eql(u8, ref.load_name, arg)) return ref;
+        if (std.mem.eql(u8, ref.load_name, arg)) {
+            try checkLoadable(a, io, ref.path);
+            return ref;
+        }
     }
     const fqcn = std.fmt.allocPrint(a, "ansible.builtin.{s}", .{arg}) catch return error.OutOfMemory;
     const result = registry.resolve(ptype, fqcn) catch return null;
     const module = try pythonModuleName(a, ptype, result.fqcn);
+    try checkLoadable(a, io, result.path);
     return .{ .load_name = module, .final_name = module, .path = result.path };
+}
+
+/// A named plugin whose file has tokenize-level python errors makes
+/// ansible-config crash (the module import raises through the CLI); match
+/// that with a hard error instead of a silent skip.
+fn checkLoadable(a: Allocator, io: std.Io, path: []const u8) error{ OutOfMemory, InvalidPython }!void {
+    if (adoc.fsio.readFile(a, io, path, 16 << 20)) |source| {
+        if (pythonTokenizeError(a, source)) |_| return error.InvalidPython;
+    }
 }
 
 /// The python module name for a collection plugin path: always
@@ -211,6 +267,7 @@ pub fn extractPluginDefs(
     path: []const u8,
 ) error{OutOfMemory}!?[]Def {
     const source = adoc.fsio.readFile(scratch, io, path, 16 << 20) orelse return null;
+    if (!definesClass(source, ptype)) return null;
 
     var doc: ?Value = null;
     const strings = adoc.pydoc.extract(a, source) catch return null;
