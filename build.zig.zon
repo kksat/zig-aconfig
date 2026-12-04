@@ -32,11 +32,9 @@
     // Once all dependencies are fetched, `zig build` no longer requires
     // internet connectivity.
     .dependencies = .{
-        // Development uses a path dependency on the sibling checkout; for
-        // published releases this is swapped for a url+hash tarball of the
-        // same revision (see docs/embedding.md).
         .adoc = .{
-            .path = "../zig-adoc",
+            .url = "https://github.com/kksat/zig-adoc/archive/830e170e8280d145ab22bfeaf08a57d3d33136d3.tar.gz",
+            .hash = "zig_adoc-0.2.0-uAWqaMxsCwB8PkQODi9r7ITDv26q3bChlHZ7RqGrcnkF",
         },
     },
     // The docs directory is included for embedding/parity guides.
