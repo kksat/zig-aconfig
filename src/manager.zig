@@ -380,6 +380,39 @@ pub const Manager = struct {
     pub fn ansibleHome(self: *const Manager) ?[]const u8 {
         return self.opts.ansible_home;
     }
+
+    /// COLLECTIONS_PATHS as a string list (the zals module-index input).
+    /// Empty when unresolvable; callers fall back to their own paths.
+    pub fn collectionsPaths(self: *Manager) []const []const u8 {
+        const setting = self.getSetting("COLLECTIONS_PATHS") catch return &.{};
+        return self.stringList(setting.value);
+    }
+
+    /// DEFAULT_ROLES_PATH as a string list (the zals role-resolution
+    /// input).
+    pub fn rolesPath(self: *Manager) []const []const u8 {
+        const setting = self.getSetting("DEFAULT_ROLES_PATH") catch return &.{};
+        return self.stringList(setting.value);
+    }
+
+    /// The resolved config file path, if any (the value ansible reports
+    /// for CONFIG_FILE).
+    pub fn configFilePath(self: *const Manager) ?[]const u8 {
+        return self.config_file;
+    }
+
+    fn stringList(self: *Manager, v: Value) []const []const u8 {
+        switch (v) {
+            .list => |items| {
+                var buf: std.ArrayList([]const u8) = .empty;
+                for (items) |item| {
+                    if (item.str()) |s| buf.append(self.a, s) catch return &.{};
+                }
+                return buf.items;
+            },
+            else => return &.{},
+        }
+    }
 };
 
 fn valueEq(a: Value, b: Value) bool {
@@ -402,4 +435,107 @@ fn isDir(io: std.Io, path: []const u8) bool {
 fn cwdWorldWritable(io: std.Io, cwd: []const u8) bool {
     const st = std.Io.Dir.cwd().statFile(io, cwd, .{}) catch return false;
     return st.permissions.toMode() & 0o002 != 0;
+}
+
+const testing = std.testing;
+
+test "manager resolves settings with env precedence and typed defaults" {
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    const io = testing.io;
+
+    var m = try Manager.init(a, io, .{
+        .env = .{ .static = &.{
+            .{ "ANSIBLE_CACHE_PLUGIN_TIMEOUT", "90" },
+            .{ "ANSIBLE_NOCOLOR", "1" },
+        } },
+        .cwd = "/w",
+        .home = "/h",
+        .create_tmp = false,
+    });
+
+    // env override, int cast
+    const timeout = try m.getSetting("CACHE_PLUGIN_TIMEOUT");
+    try testing.expectEqualStrings("env: ANSIBLE_CACHE_PLUGIN_TIMEOUT", timeout.origin);
+    try testing.expectEqual(@as(i64, 90), timeout.value.int);
+
+    // bool cast
+    const nocolor = try m.getSetting("ANSIBLE_NOCOLOR");
+    try testing.expect(nocolor.value == .bool and nocolor.value.bool);
+
+    // templated pathspec default over an empty home
+    const home_setting = try m.getSetting("ANSIBLE_HOME");
+    try testing.expectEqualStrings("/h/.ansible", home_setting.value.string);
+    const colls = try m.getSetting("COLLECTIONS_PATHS");
+    try testing.expectEqualStrings("/h/.ansible/collections", colls.value.list[0].string);
+    try testing.expectEqualStrings("/usr/share/ansible/collections", colls.value.list[1].string);
+
+    // list default from concatenated constants
+    const ignore = try m.getSetting("INVENTORY_IGNORE_EXTS");
+    try testing.expectEqual(@as(usize, 12), ignore.value.list.len);
+    try testing.expectEqualStrings(".retry", ignore.value.list[11].string);
+
+    // no config file discovered -> CONFIG_FILE is None with empty origin
+    const cf = try m.getSetting("CONFIG_FILE");
+    try testing.expect(cf.value == .null);
+    try testing.expectEqualStrings("", cf.origin);
+    try testing.expect(m.configFilePath() == null);
+
+    // zals-facing getters
+    const cp = m.collectionsPaths();
+    try testing.expectEqual(@as(usize, 2), cp.len);
+    const rp = m.rolesPath();
+    try testing.expectEqual(@as(usize, 3), rp.len);
+    try testing.expectEqualStrings("/etc/ansible/roles", rp[2]);
+}
+
+test "manager reads ini values from a discovered config file" {
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    const io = testing.io;
+
+    var tmp = testing.tmpDir(.{});
+    defer tmp.cleanup();
+    var buf: [std.fs.max_path_bytes]u8 = undefined;
+    const n = try tmp.dir.realPath(io, &buf);
+    const root = try a.dupe(u8, buf[0..n]);
+    const cfg = try std.fmt.allocPrint(a, "{s}/ansible.cfg", .{root});
+    try tmp.dir.writeFile(io, .{
+        .sub_path = "ansible.cfg",
+        .data =
+        \\[defaults]
+        \\forks = 42
+        \\stdout_callback = 'quoted'
+        \\[galaxy]
+        \\server_list = srvA
+        \\[galaxy_server.srvA]
+        \\url = https://a.example
+        \\
+        ,
+    });
+
+    var m = try Manager.init(a, io, .{
+        .cwd = root,
+        .home = "/h",
+        .create_tmp = false,
+    });
+    try testing.expectEqualStrings(cfg, m.configFilePath().?);
+
+    const forks = try m.getSetting("DEFAULT_FORKS");
+    try testing.expectEqual(@as(i64, 42), forks.value.int);
+    try testing.expectEqualStrings(cfg, forks.origin);
+
+    // ini string values are unquoted
+    const cb = try m.getSetting("DEFAULT_STDOUT_CALLBACK");
+    try testing.expectEqualStrings("quoted", cb.value.string);
+
+    // galaxy servers from the config file
+    const servers = try m.galaxyServers();
+    try testing.expectEqual(@as(usize, 1), servers.len);
+    try testing.expectEqualStrings("srvA", servers[0].name);
+    const url = try m.resolveDef(servers[0].defs[0]);
+    try testing.expectEqualStrings("https://a.example", url.value.string);
+    try testing.expectEqualStrings(cfg, url.origin);
 }

@@ -1,0 +1,27 @@
+
+inner:
+_____
+inner_opt(default) = 5
+
+deprecated (DEPRECATED):
+_______________________
+dep_opt(default) = dep-default
+
+mycustom:
+________
+leg_opt(env: ANSIBLE_ACONFIG_LEGACY) = leg-env
+leg_path(default) = <ROOT>/cwd/leg-rel
+
+dep (DEPRECATED):
+________________
+dep_opt(default) = dep-default
+
+alpha:
+_____
+_terms(REQUIRED) = None
+list_opt(default) = ['one', 'two']
+str_opt(env: ANSIBLE_ALPHA_STR) = alpha-env
+
+gamma:
+_____
+gamma_opt(default) = 9

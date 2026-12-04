@@ -50,6 +50,7 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
     golden_mod.addImport("aconfig", aconfig_mod);
+    golden_mod.addImport("adoc", adoc_mod);
     const golden_options = b.addOptions();
     golden_options.addOption(
         bool,

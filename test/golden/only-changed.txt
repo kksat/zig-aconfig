@@ -1,0 +1,23 @@
+COLLECTIONS_PATHS(env: ANSIBLE_COLLECTIONS_PATH) = ['<ROOT>/ansible_collections']
+CONFIG_FILE() = <ROOT>/cwd/ansible.cfg
+DEFAULT_FORKS(<ROOT>/cwd/ansible.cfg) = 42
+DEFAULT_HOST_LIST(<ROOT>/cwd/ansible.cfg) = ['<ROOT>/cwd/myinventorys']
+DEFAULT_LOOKUP_PLUGIN_PATH(env: ANSIBLE_LOOKUP_PLUGINS) = ['<ROOT>/legacy']
+DEFAULT_STDOUT_CALLBACK(<ROOT>/cwd/ansible.cfg) = quoted
+DEPRECATION_WARNINGS(<ROOT>/cwd/ansible.cfg) = False
+GALAXY_SERVER_LIST(<ROOT>/cwd/ansible.cfg) = ['mysrv', 'othersrv']
+HOST_KEY_CHECKING(<ROOT>/cwd/ansible.cfg) = False
+RETRY_FILES_SAVE_PATH(<ROOT>/cwd/ansible.cfg) = <ROOT>/cwd/rel/retry
+
+GALAXY_SERVERS:
+
+
+mysrv
+=====
+url(<ROOT>/cwd/ansible.cfg) = https://galaxy.example.com
+username(<ROOT>/cwd/ansible.cfg) = user1
+
+othersrv
+========
+timeout(<ROOT>/cwd/ansible.cfg) = 99
+url(<ROOT>/cwd/ansible.cfg) = https://other.example.com

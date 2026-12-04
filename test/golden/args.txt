@@ -1,0 +1,79 @@
+
+ansible_collections.aconfig_test.testcoll.plugins.lookup.full:
+_____________________________________________________________
+_terms(REQUIRED) = None
+aliased_opt(default) = aliased
+bool_opt(<ROOT>/cwd/ansible.cfg) = True
+deprecated_opt(default) = gone
+dict_opt(default) = {'key': 'value'}
+env_deprecated(default) = env-dep
+float_opt(default) = 1.5
+int_opt(default) = 42
+int_str(default) = 1
+list_opt(default) = ['a', 'b']
+multi_env(default) = multi-default
+multi_ini(<ROOT>/cwd/ansible.cfg) = from-section-aconfig
+path_opt(default) = <ROOT>/home/aconfig-rel
+pathlist_opt(default) = ['/list/x', '/list/y']
+pathspec_opt(default) = ['/spec/a', '/spec/b']
+raw_opt(default) = raw-default
+str_opt(default) = hello
+
+ansible_collections.aconfig_test.testcoll.plugins.lookup.frag:
+_____________________________________________________________
+frag_list(default) = ['x', 'y']
+frag_opt(default) = from-fragment
+own_opt(default) = own
+varfrag_opt(default) = 7
+
+ansible_collections.aconfig_test.testcoll.plugins.lookup.full:
+_____________________________________________________________
+_terms(default) = None
+aliased_opt(default) = None
+bool_opt(default) = None
+deprecated_opt(default) = None
+dict_opt(default) = None
+env_deprecated(default) = None
+float_opt(default) = None
+int_opt(default) = None
+int_str(default) = None
+list_opt(default) = None
+multi_env(default) = None
+multi_ini(default) = None
+path_opt(default) = None
+pathlist_opt(default) = None
+pathspec_opt(default) = None
+raw_opt(default) = None
+str_opt(default) = None
+
+ansible_collections.aconfig_test.testcoll.plugins.lookup.full:
+_____________________________________________________________
+_terms(default) = None
+aliased_opt(default) = None
+bool_opt(default) = None
+deprecated_opt(default) = None
+dict_opt(default) = None
+env_deprecated(default) = None
+float_opt(default) = None
+int_opt(default) = None
+int_str(default) = None
+list_opt(default) = None
+multi_env(default) = None
+multi_ini(default) = None
+path_opt(default) = None
+pathlist_opt(default) = None
+pathspec_opt(default) = None
+raw_opt(default) = None
+str_opt(default) = None
+
+ansible_collections.ansible.builtin.plugins.lookup.alpha:
+________________________________________________________
+_terms(REQUIRED) = None
+list_opt(default) = ['one', 'two']
+str_opt(default) = alpha-default
+
+ansible_collections.ansible.builtin.plugins.lookup.alpha:
+________________________________________________________
+_terms(default) = None
+list_opt(default) = None
+str_opt(default) = None
