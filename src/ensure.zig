@@ -7,6 +7,7 @@ const std = @import("std");
 const Allocator = std.mem.Allocator;
 const value_mod = @import("adoc").value;
 const Value = value_mod.Value;
+const pystr = @import("pystr.zig");
 const path_mod = @import("path.zig");
 
 pub const Error = error{
@@ -172,7 +173,13 @@ pub fn ensureType(a: Allocator, ctx: Ctx, value: Value, type_name: ?[]const u8) 
         },
         .str => switch (value) {
             .string => |s| return .{ .string = if (ctx.origin_ini) unquote(s) else s },
-            .bool, .int, .float, .timestamp => return value, // to_text passthrough
+            // to_text(): bool/int/float scalars stringify
+            .bool, .int, .float, .timestamp => {
+                var buf: std.Io.Writer.Allocating = .init(a);
+                pystr.writeStr(&buf.writer, value) catch return error.OutOfMemory;
+                const text = a.dupe(u8, buf.written()) catch return error.OutOfMemory;
+                return .{ .string = text };
+            },
             else => return error.InvalidType,
         },
         .any => switch (value) {

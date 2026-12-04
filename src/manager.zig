@@ -50,6 +50,10 @@ pub const Options = struct {
     /// sections (base-only dumps still work).
     ansible_home: ?[]const u8 = null,
     /// Explicit config file (`ansible-config -c`); null = discover.
+    /// When set, the manager mirrors ansible's fresh `ConfigManager(-c)`:
+    /// values resolve against this file, but plugin config definitions are
+    /// empty and the galaxy server list comes from config discovery (the
+    /// import-time resolution), not from the file.
     config_file: ?[]const u8 = null,
     /// Skip creating the tmppath directory (DEFAULT_LOCAL_TMP side effect).
     create_tmp: bool = true,
@@ -65,6 +69,9 @@ pub const Manager = struct {
     core_version: []const u8,
 
     config_file: ?[]const u8,
+    /// True when the config file came from an explicit `-c` override
+    /// (ansible constructs a fresh ConfigManager with no plugin defs).
+    fresh: bool = false,
     ini: ?ini_mod.IniFile = null,
 
     /// name -> resolved value, the `ansible.constants` map for templating.
@@ -108,7 +115,9 @@ pub const Manager = struct {
         };
 
         if (opts.config_file) |cf| {
-            m.config_file = path_mod.normPath(a, cf);
+            // CLI.run: unfrackpath(context.CLIARGS['config_file'], follow=False)
+            m.config_file = path_mod.unfrackpath(m.path_ctx, cf, null);
+            m.fresh = true;
         } else {
             m.config_file = m.discoverConfigFile();
         }
@@ -291,16 +300,38 @@ pub const Manager = struct {
     }
 
     /// The galaxy servers from GALAXY_SERVER_LIST, with their constructed
-    /// definitions (`load_galaxy_server_defs`).
+    /// definitions (`load_galaxy_server_defs`). The server LIST is an
+    /// import-time constant (`C.GALAXY_SERVER_LIST`): with an explicit
+    /// config file it comes from config discovery, not the override.
     pub fn galaxyServers(self: *Manager) Error![]const GalaxyServer {
         if (self.galaxy_loaded) return self.galaxy_servers.items;
         self.galaxy_loaded = true;
 
-        const list_setting = self.getSetting("GALAXY_SERVER_LIST") catch Setting{
-            .name = "GALAXY_SERVER_LIST",
-            .value = .null,
-            .origin = "default",
-        };
+        var list_setting: Setting = undefined;
+        if (self.fresh) {
+            var global = Manager.init(self.a, self.io, .{
+                .env = self.opts.env,
+                .cwd = self.opts.cwd,
+                .home = self.opts.home,
+                .ansible_home = self.opts.ansible_home,
+                .create_tmp = false,
+            }) catch null;
+            if (global) |*g| {
+                list_setting = g.getSetting("GALAXY_SERVER_LIST") catch Setting{
+                    .name = "GALAXY_SERVER_LIST",
+                    .value = .null,
+                    .origin = "default",
+                };
+            } else {
+                list_setting = .{ .name = "GALAXY_SERVER_LIST", .value = .null, .origin = "default" };
+            }
+        } else {
+            list_setting = self.getSetting("GALAXY_SERVER_LIST") catch Setting{
+                .name = "GALAXY_SERVER_LIST",
+                .value = .null,
+                .origin = "default",
+            };
+        }
         const servers = switch (list_setting.value) {
             .list => |items| items,
             else => return self.galaxy_servers.items,

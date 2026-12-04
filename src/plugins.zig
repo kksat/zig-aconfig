@@ -175,13 +175,15 @@ pub fn resolveArg(
 }
 
 /// The python module name for a collection plugin path: always
-/// `ansible_collections.<fqcn parts>.plugins.<type dir>.<name>` (the
+/// `ansible_collections.<ns>.<col>.plugins.<type dir>.<name>` (the
 /// ansible.builtin package is aliased into ansible_collections too).
 fn pythonModuleName(a: Allocator, ptype: PluginType, fqcn: []const u8) error{OutOfMemory}![]const u8 {
-    return std.fmt.allocPrint(a, "ansible_collections.{s}.plugins.{s}.{s}", .{
-        fqcn,
+    const leaf = pluginLeaf(fqcn);
+    const prefix = fqcn[0 .. fqcn.len - leaf.len];
+    return std.fmt.allocPrint(a, "ansible_collections.{s}plugins.{s}.{s}", .{
+        prefix,
         ptype.dirName(),
-        pluginLeaf(fqcn),
+        leaf,
     }) catch return error.OutOfMemory;
 }
 
