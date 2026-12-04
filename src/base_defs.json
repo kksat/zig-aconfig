@@ -1,54 +1,141 @@
 {
  "ansible_core_version": "2.22.0",
  "base_defs": {
-  "ACTION_WARNINGS": {
-   "default": true,
+  "_ANSIBALLZ_COVERAGE_CONFIG": {
+   "name": "Configure the AnsiballZ code coverage extension",
    "description": [
-    "By default, Ansible will issue a warning when received from a task action (module or action plugin).",
-    "These warnings can be silenced by adjusting this setting to False."
+    "Enables and configures the AnsiballZ code coverage extension.",
+    "This is for internal use only."
    ],
    "env": [
     {
-     "name": "ANSIBLE_ACTION_WARNINGS"
+     "name": "_ANSIBLE_ANSIBALLZ_COVERAGE_CONFIG"
     }
    ],
-   "ini": [
+   "vars": [
     {
-     "key": "action_warnings",
-     "section": "defaults"
+     "name": "_ansible_ansiballz_coverage_config"
     }
    ],
-   "name": "Toggle action warnings",
-   "type": "boolean",
-   "version_added": "2.5"
+   "version_added": "2.19"
   },
-  "AGNOSTIC_BECOME_PROMPT": {
-   "default": true,
-   "deprecated": {
-    "alternatives": "None, there should be no need for one.",
-    "version": "2.26",
-    "why": "All external tools should have been migrated to the method agnostic version of the prompt by now."
-   },
-   "description": "Display an agnostic become prompt instead of displaying a prompt containing the command line supplied become method.",
+  "_ANSIBALLZ_DEBUGPY_CONFIG": {
+   "name": "Configure the AnsiballZ remote debugging extension for debugpy",
+   "description": [
+    "Enables and configures the AnsiballZ remote debugging extension for debugpy.",
+    "This is for internal use only."
+   ],
    "env": [
     {
-     "name": "ANSIBLE_AGNOSTIC_BECOME_PROMPT"
+     "name": "_ANSIBLE_ANSIBALLZ_DEBUGPY_CONFIG"
     }
    ],
-   "ini": [
+   "vars": [
     {
-     "key": "agnostic_become_prompt",
-     "section": "privilege_escalation"
+     "name": "_ansible_ansiballz_debugpy_config"
     }
    ],
-   "name": "Display an agnostic become prompt",
+   "version_added": "2.20"
+  },
+  "_ANSIBALLZ_PYDEVD_CONFIG": {
+   "name": "Configure the AnsiballZ remote debugging extension for pydevd",
+   "description": [
+    "Enables and configures the AnsiballZ remote debugging extension for pydevd.",
+    "This is for internal use only."
+   ],
+   "env": [
+    {
+     "name": "_ANSIBLE_ANSIBALLZ_PYDEVD_CONFIG"
+    }
+   ],
+   "vars": [
+    {
+     "name": "_ansible_ansiballz_pydevd_config"
+    }
+   ],
+   "version_added": "2.20"
+  },
+  "_ANSIBALLZ_PWSH_COMPRESSION": {
+   "name": "Enable or disable compression used for PowerShell AnsiballZ data",
+   "description": [
+    "Enables or disables compression used for PowerShell AnsiballZ data.",
+    "This is for internal use only and may be removed without warning."
+   ],
+   "env": [
+    {
+     "name": "_ANSIBLE_ANSIBALLZ_PWSH_COMPRESSION"
+    }
+   ],
    "type": "boolean",
-   "version_added": "2.5",
-   "yaml": {
-    "key": "privilege_escalation.agnostic_become_prompt"
-   }
+   "default": true,
+   "version_added": "2.22"
+  },
+  "_ANSIBLE_CONNECTION_PATH": {
+   "env": [
+    {
+     "name": "_ANSIBLE_CONNECTION_PATH"
+    }
+   ],
+   "name": "Overrides the location of the Ansible persistent connection helper script.",
+   "description": [
+    "For internal use only."
+   ],
+   "type": "path",
+   "version_added": "2.18"
+  },
+  "_CALLBACK_DISPATCH_ERROR_BEHAVIOR": {
+   "name": "Callback dispatch error behavior",
+   "default": "warning",
+   "description": [
+    "Action to take when a callback dispatch results in an error."
+   ],
+   "type": "choices",
+   "choices": {
+    "error": "issue a 'fatal' error and stop the play",
+    "warning": "issue a warning but continue",
+    "ignore": "just continue silently"
+   },
+   "env": [
+    {
+     "name": "_ANSIBLE_CALLBACK_DISPATCH_ERROR_BEHAVIOR"
+    }
+   ],
+   "version_added": "2.19"
+  },
+  "_MODULE_METADATA": {
+   "name": "Enable experimental module metadata",
+   "description": [
+    "Enables experimental module-level metadata controls for serialization profile selection.",
+    "This is for internal use only."
+   ],
+   "type": "boolean",
+   "default": false,
+   "env": [
+    {
+     "name": "_ANSIBLE_MODULE_METADATA"
+    }
+   ],
+   "version_added": "2.19"
+  },
+  "_SECRETS_INPUT_FILES": {
+   "name": "Files used to pre-seed secrets for output masking",
+   "default": [],
+   "description": [
+    "A list of files used to pre-seed the values that Ansible masks from its output.",
+    "Each file is either YAML or JSON and must be a mapping with a ``version`` key (currently only ``1`` is supported) and a ``secrets`` key containing a list of strings. Every value in ``secrets`` is registered so that it is redacted wherever it would otherwise appear in Ansible output.",
+    "A file with the executable bit set is run instead of read, and its stdout is parsed as the YAML or JSON document.",
+    "This is for internal use only and may change or be removed without notice."
+   ],
+   "env": [
+    {
+     "name": "_ANSIBLE_SECRETS_INPUT_FILES"
+    }
+   ],
+   "type": "pathlist",
+   "version_added": "2.22"
   },
   "ALLOW_BROKEN_CONDITIONALS": {
+   "name": "Allow broken conditionals",
    "default": false,
    "description": [
     "When enabled, this option allows conditionals with non-boolean results to be used.",
@@ -68,11 +155,11 @@
      "section": "defaults"
     }
    ],
-   "name": "Allow broken conditionals",
    "type": "boolean",
    "version_added": "2.19"
   },
   "ALLOW_EMBEDDED_TEMPLATES": {
+   "name": "Allow embedded templates",
    "default": true,
    "description": [
     "When enabled, this option allows embedded templates to be used for specific backward compatibility scenarios.",
@@ -95,11 +182,47 @@
      "section": "defaults"
     }
    ],
-   "name": "Allow embedded templates",
    "type": "boolean",
    "version_added": "2.19"
   },
+  "ANSIBLE_HOME": {
+   "name": "The Ansible home path",
+   "description": [
+    "The default root path for Ansible config files on the controller."
+   ],
+   "default": "~/.ansible",
+   "env": [
+    {
+     "name": "ANSIBLE_HOME"
+    }
+   ],
+   "ini": [
+    {
+     "key": "home",
+     "section": "defaults"
+    }
+   ],
+   "type": "path",
+   "version_added": "2.14"
+  },
+  "ANSIBLE_COW_SELECTION": {
+   "name": "Cowsay filter selection",
+   "default": "default",
+   "description": "This allows you to choose a specific cowsay stencil for the banners or use 'random' to cycle through them.",
+   "env": [
+    {
+     "name": "ANSIBLE_COW_SELECTION"
+    }
+   ],
+   "ini": [
+    {
+     "key": "cow_selection",
+     "section": "defaults"
+    }
+   ]
+  },
   "ANSIBLE_COW_ACCEPTLIST": {
+   "name": "Cowsay filter acceptance list",
    "default": [
     "bud-frogs",
     "bunny",
@@ -146,46 +269,10 @@
      "version_added": "2.11"
     }
    ],
-   "name": "Cowsay filter acceptance list",
    "type": "list"
   },
-  "ANSIBLE_COW_PATH": {
-   "default": null,
-   "description": "Specify a custom cowsay path or swap in your cowsay implementation of choice.",
-   "env": [
-    {
-     "name": "ANSIBLE_COW_PATH"
-    }
-   ],
-   "ini": [
-    {
-     "key": "cowpath",
-     "section": "defaults"
-    }
-   ],
-   "name": "Set path to cowsay command",
-   "type": "string",
-   "yaml": {
-    "key": "display.cowpath"
-   }
-  },
-  "ANSIBLE_COW_SELECTION": {
-   "default": "default",
-   "description": "This allows you to choose a specific cowsay stencil for the banners or use 'random' to cycle through them.",
-   "env": [
-    {
-     "name": "ANSIBLE_COW_SELECTION"
-    }
-   ],
-   "ini": [
-    {
-     "key": "cow_selection",
-     "section": "defaults"
-    }
-   ],
-   "name": "Cowsay filter selection"
-  },
   "ANSIBLE_FORCE_COLOR": {
+   "name": "Force color output",
    "default": false,
    "description": "This option forces color mode even when running without a TTY or the \"nocolor\" setting is True.",
    "env": [
@@ -199,33 +286,13 @@
      "section": "defaults"
     }
    ],
-   "name": "Force color output",
    "type": "boolean",
    "yaml": {
     "key": "display.force_color"
    }
   },
-  "ANSIBLE_HOME": {
-   "default": "~/.ansible",
-   "description": [
-    "The default root path for Ansible config files on the controller."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_HOME"
-    }
-   ],
-   "ini": [
-    {
-     "key": "home",
-     "section": "defaults"
-    }
-   ],
-   "name": "The Ansible home path",
-   "type": "path",
-   "version_added": "2.14"
-  },
   "ANSIBLE_NOCOLOR": {
+   "name": "Suppress color output",
    "default": false,
    "description": "This setting allows suppressing colorizing output, which is used to give a better indication of failure and status information.",
    "env": [
@@ -243,13 +310,13 @@
      "section": "defaults"
     }
    ],
-   "name": "Suppress color output",
    "type": "boolean",
    "yaml": {
     "key": "display.nocolor"
    }
   },
   "ANSIBLE_NOCOWS": {
+   "name": "Suppress cowsay output",
    "default": false,
    "description": "If you have cowsay installed but want to avoid the 'cows' (why????), use this.",
    "env": [
@@ -263,13 +330,33 @@
      "section": "defaults"
     }
    ],
-   "name": "Suppress cowsay output",
    "type": "boolean",
    "yaml": {
     "key": "display.i_am_no_fun"
    }
   },
+  "ANSIBLE_COW_PATH": {
+   "name": "Set path to cowsay command",
+   "default": null,
+   "description": "Specify a custom cowsay path or swap in your cowsay implementation of choice.",
+   "env": [
+    {
+     "name": "ANSIBLE_COW_PATH"
+    }
+   ],
+   "ini": [
+    {
+     "key": "cowpath",
+     "section": "defaults"
+    }
+   ],
+   "type": "string",
+   "yaml": {
+    "key": "display.cowpath"
+   }
+  },
   "ANSIBLE_PIPELINING": {
+   "name": "Connection pipelining",
    "default": false,
    "description": [
     "This is a global option, each connection plugin can override either by having more specific options or not supporting pipelining at all.",
@@ -285,18 +372,18 @@
    ],
    "ini": [
     {
-     "key": "pipelining",
-     "section": "defaults"
+     "section": "defaults",
+     "key": "pipelining"
     },
     {
-     "key": "pipelining",
-     "section": "connection"
+     "section": "connection",
+     "key": "pipelining"
     }
    ],
-   "name": "Connection pipelining",
    "type": "boolean"
   },
   "ANY_ERRORS_FATAL": {
+   "name": "Make Task failures fatal",
    "default": false,
    "description": "Sets the default value for the any_errors_fatal keyword, if True, Task failures will be considered fatal errors.",
    "env": [
@@ -306,18 +393,18 @@
    ],
    "ini": [
     {
-     "key": "any_errors_fatal",
-     "section": "defaults"
+     "section": "defaults",
+     "key": "any_errors_fatal"
     }
    ],
-   "name": "Make Task failures fatal",
    "type": "boolean",
-   "version_added": "2.4",
    "yaml": {
     "key": "errors.any_task_errors_fatal"
-   }
+   },
+   "version_added": "2.4"
   },
   "BECOME_ALLOW_SAME_USER": {
+   "name": "Allow becoming the same user",
    "default": false,
    "description": [
     "When ``False``(default), Ansible will skip using become if the remote user is the same as the become user, as this is normally a redundant operation. In other words root sudo to root.",
@@ -334,13 +421,13 @@
      "section": "privilege_escalation"
     }
    ],
-   "name": "Allow becoming the same user",
    "type": "boolean",
    "yaml": {
     "key": "privilege_escalation.become_allow_same_user"
    }
   },
   "BECOME_PASSWORD_FILE": {
+   "name": "Become password file",
    "default": null,
    "description": [
     "The password file to use for the become plugin. ``--become-password-file``.",
@@ -357,29 +444,37 @@
      "section": "defaults"
     }
    ],
-   "name": "Become password file",
    "type": "path",
    "version_added": "2.12"
   },
-  "BECOME_PLUGIN_PATH": {
-   "default": "{{ ANSIBLE_HOME ~ \"/plugins/become:/usr/share/ansible/plugins/become\" }}",
-   "description": "Colon-separated paths in which Ansible will search for Become Plugins.",
+  "AGNOSTIC_BECOME_PROMPT": {
+   "name": "Display an agnostic become prompt",
+   "default": true,
+   "type": "boolean",
+   "description": "Display an agnostic become prompt instead of displaying a prompt containing the command line supplied become method.",
    "env": [
     {
-     "name": "ANSIBLE_BECOME_PLUGINS"
+     "name": "ANSIBLE_AGNOSTIC_BECOME_PROMPT"
     }
    ],
    "ini": [
     {
-     "key": "become_plugins",
-     "section": "defaults"
+     "key": "agnostic_become_prompt",
+     "section": "privilege_escalation"
     }
    ],
-   "name": "Become plugins path",
-   "type": "pathspec",
-   "version_added": "2.8"
+   "yaml": {
+    "key": "privilege_escalation.agnostic_become_prompt"
+   },
+   "version_added": "2.5",
+   "deprecated": {
+    "why": "All external tools should have been migrated to the method agnostic version of the prompt by now.",
+    "alternatives": "None, there should be no need for one.",
+    "version": "2.26"
+   }
   },
   "CACHE_PLUGIN": {
+   "name": "Persistent Fact Cache plugin",
    "default": "memory",
    "description": "Chooses which fact cache plugin to use. By default, no cache is used and facts do not persist between runs.",
    "env": [
@@ -393,12 +488,12 @@
      "section": "defaults"
     }
    ],
-   "name": "Persistent Fact Cache plugin",
    "yaml": {
     "key": "facts.cache.plugin"
    }
   },
   "CACHE_PLUGIN_CONNECTION": {
+   "name": "Fact Cache Plugin URI",
    "default": null,
    "description": "Defines connection or path information for the fact cache plugin.",
    "env": [
@@ -412,12 +507,12 @@
      "section": "defaults"
     }
    ],
-   "name": "Fact Cache Plugin URI",
    "yaml": {
     "key": "facts.cache.uri"
    }
   },
   "CACHE_PLUGIN_PREFIX": {
+   "name": "Fact Cache Plugin table prefix",
    "default": "ansible_facts",
    "description": "Prefix to use for fact cache plugin files/tables.",
    "env": [
@@ -431,12 +526,12 @@
      "section": "defaults"
     }
    ],
-   "name": "Fact Cache Plugin table prefix",
    "yaml": {
     "key": "facts.cache.prefix"
    }
   },
   "CACHE_PLUGIN_TIMEOUT": {
+   "name": "Fact Cache Plugin expiration timeout",
    "default": 86400,
    "description": "Expiration timeout for the fact cache plugin data.",
    "env": [
@@ -450,13 +545,816 @@
      "section": "defaults"
     }
    ],
-   "name": "Fact Cache Plugin expiration timeout",
    "type": "integer",
    "yaml": {
     "key": "facts.cache.timeout"
    }
   },
+  "COLLECTIONS_SCAN_SYS_PATH": {
+   "name": "Scan PYTHONPATH for installed collections",
+   "description": "A boolean to enable or disable scanning the sys.path for installed collections.",
+   "default": true,
+   "type": "boolean",
+   "env": [
+    {
+     "name": "ANSIBLE_COLLECTIONS_SCAN_SYS_PATH"
+    }
+   ],
+   "ini": [
+    {
+     "key": "collections_scan_sys_path",
+     "section": "defaults"
+    }
+   ]
+  },
+  "COLLECTIONS_PATHS": {
+   "name": "An ordered list of root paths for loading installed Ansible collections content.",
+   "description": "Colon-separated paths in which Ansible will search for collections content. Collections must be in nested *subdirectories*, not directly in these directories. For example, if ``COLLECTIONS_PATHS`` includes ``'{{ ANSIBLE_HOME ~ \"/collections\" }}'``, and you want to add ``my.collection`` to that directory, it must be saved as ``'{{ ANSIBLE_HOME ~ \"/collections/ansible_collections/my/collection\" }}'``.\n",
+   "default": "{{ ANSIBLE_HOME ~ \"/collections:/usr/share/ansible/collections\" }}",
+   "type": "pathspec",
+   "env": [
+    {
+     "name": "ANSIBLE_COLLECTIONS_PATH",
+     "version_added": "2.10"
+    }
+   ],
+   "ini": [
+    {
+     "key": "collections_path",
+     "section": "defaults",
+     "version_added": "2.10"
+    }
+   ]
+  },
+  "COLLECTIONS_ON_ANSIBLE_VERSION_MISMATCH": {
+   "name": "Defines behavior when loading a collection that does not support the current Ansible version",
+   "description": [
+    "When a collection is loaded that does not support the running Ansible version (with the collection metadata key `requires_ansible`)."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_COLLECTIONS_ON_ANSIBLE_VERSION_MISMATCH"
+    }
+   ],
+   "ini": [
+    {
+     "key": "collections_on_ansible_version_mismatch",
+     "section": "defaults"
+    }
+   ],
+   "choices": {
+    "error": "issue a 'fatal' error and stop the play",
+    "warning": "issue a warning but continue",
+    "ignore": "just continue silently"
+   },
+   "default": "warning"
+  },
+  "COLOR_CHANGED": {
+   "name": "Color for 'changed' task status",
+   "default": "yellow",
+   "description": "Defines the color to use on 'Changed' task status.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_CHANGED"
+    }
+   ],
+   "ini": [
+    {
+     "key": "changed",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_CONSOLE_PROMPT": {
+   "name": "Color for ansible-console's prompt task status",
+   "default": "white",
+   "description": "Defines the default color to use for ansible-console.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_CONSOLE_PROMPT"
+    }
+   ],
+   "ini": [
+    {
+     "key": "console_prompt",
+     "section": "colors"
+    }
+   ],
+   "version_added": "2.7"
+  },
+  "COLOR_DEBUG": {
+   "name": "Color for debug statements",
+   "default": "dark gray",
+   "description": "Defines the color to use when emitting debug messages.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DEBUG"
+    }
+   ],
+   "ini": [
+    {
+     "key": "debug",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_DEPRECATE": {
+   "name": "Color for deprecation messages",
+   "default": "purple",
+   "description": "Defines the color to use when emitting deprecation messages.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DEPRECATE"
+    }
+   ],
+   "ini": [
+    {
+     "key": "deprecate",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_DIFF_ADD": {
+   "name": "Color for diff added display",
+   "default": "green",
+   "description": "Defines the color to use when showing added lines in diffs.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DIFF_ADD"
+    }
+   ],
+   "ini": [
+    {
+     "key": "diff_add",
+     "section": "colors"
+    }
+   ],
+   "yaml": {
+    "key": "display.colors.diff.add"
+   }
+  },
+  "COLOR_DIFF_LINES": {
+   "name": "Color for diff lines display",
+   "default": "cyan",
+   "description": "Defines the color to use when showing diffs.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DIFF_LINES"
+    }
+   ],
+   "ini": [
+    {
+     "key": "diff_lines",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_DIFF_REMOVE": {
+   "name": "Color for diff removed display",
+   "default": "red",
+   "description": "Defines the color to use when showing removed lines in diffs.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DIFF_REMOVE"
+    }
+   ],
+   "ini": [
+    {
+     "key": "diff_remove",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_ERROR": {
+   "name": "Color for error messages",
+   "default": "red",
+   "description": "Defines the color to use when emitting error messages.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_ERROR"
+    }
+   ],
+   "ini": [
+    {
+     "key": "error",
+     "section": "colors"
+    }
+   ],
+   "yaml": {
+    "key": "colors.error"
+   }
+  },
+  "COLOR_HIGHLIGHT": {
+   "name": "Color for highlighting",
+   "default": "white",
+   "description": "Defines the color to use for highlighting.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_HIGHLIGHT"
+    }
+   ],
+   "ini": [
+    {
+     "key": "highlight",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_INCLUDED": {
+   "name": "Color for 'included' task status",
+   "default": "cyan",
+   "description": "Defines the color to use when showing 'Included' task status.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_INCLUDED"
+    }
+   ],
+   "ini": [
+    {
+     "key": "included",
+     "section": "colors"
+    }
+   ],
+   "version_added": "2.18"
+  },
+  "COLOR_OK": {
+   "name": "Color for 'ok' task status",
+   "default": "green",
+   "description": "Defines the color to use when showing 'OK' task status.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_OK"
+    }
+   ],
+   "ini": [
+    {
+     "key": "ok",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_SKIP": {
+   "name": "Color for 'skip' task status",
+   "default": "cyan",
+   "description": "Defines the color to use when showing 'Skipped' task status.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_SKIP"
+    }
+   ],
+   "ini": [
+    {
+     "key": "skip",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_UNREACHABLE": {
+   "name": "Color for 'unreachable' host state",
+   "default": "bright red",
+   "description": "Defines the color to use on 'Unreachable' status.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_UNREACHABLE"
+    }
+   ],
+   "ini": [
+    {
+     "key": "unreachable",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_VERBOSE": {
+   "name": "Color for verbose messages",
+   "default": "blue",
+   "description": "Defines the color to use when emitting verbose messages. In other words, those that show with '-v's.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_VERBOSE"
+    }
+   ],
+   "ini": [
+    {
+     "key": "verbose",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_WARN": {
+   "name": "Color for warning messages",
+   "default": "bright purple",
+   "description": "Defines the color to use when emitting warning messages.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_WARN"
+    }
+   ],
+   "ini": [
+    {
+     "key": "warn",
+     "section": "colors"
+    }
+   ]
+  },
+  "COLOR_DOC_MODULE": {
+   "name": "Color for module name in the ansible-doc output",
+   "default": "yellow",
+   "description": "Defines the color to use when emitting a module name in the ansible-doc output.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DOC_MODULE"
+    }
+   ],
+   "ini": [
+    {
+     "key": "doc_module",
+     "section": "colors"
+    }
+   ],
+   "version_added": "2.18"
+  },
+  "COLOR_DOC_REFERENCE": {
+   "name": "Color for cross-reference in the ansible-doc output",
+   "default": "magenta",
+   "description": "Defines the color to use when emitting cross-reference in the ansible-doc output.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DOC_REFERENCE"
+    }
+   ],
+   "ini": [
+    {
+     "key": "doc_reference",
+     "section": "colors"
+    }
+   ],
+   "version_added": "2.18"
+  },
+  "COLOR_DOC_LINK": {
+   "name": "Color for Link in ansible-doc output",
+   "default": "cyan",
+   "description": "Defines the color to use when emitting a link in the ansible-doc output.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DOC_LINK"
+    }
+   ],
+   "ini": [
+    {
+     "key": "doc_link",
+     "section": "colors"
+    }
+   ],
+   "version_added": "2.18"
+  },
+  "COLOR_DOC_DEPRECATED": {
+   "name": "Color for deprecated value in ansible-doc output",
+   "default": "magenta",
+   "description": "Defines the color to use when emitting a deprecated value in the ansible-doc output.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DOC_DEPRECATED"
+    }
+   ],
+   "ini": [
+    {
+     "key": "doc_deprecated",
+     "section": "colors"
+    }
+   ],
+   "version_added": "2.18"
+  },
+  "COLOR_DOC_CONSTANT": {
+   "name": "Color for constant in ansible-doc output",
+   "default": "dark gray",
+   "description": "Defines the color to use when emitting a constant in the ansible-doc output.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DOC_CONSTANT"
+    }
+   ],
+   "ini": [
+    {
+     "key": "doc_constant",
+     "section": "colors"
+    }
+   ],
+   "version_added": "2.18"
+  },
+  "COLOR_DOC_PLUGIN": {
+   "name": "Color for the plugin in ansible-doc output",
+   "default": "yellow",
+   "description": "Defines the color to use when emitting a plugin name in the ansible-doc output.",
+   "env": [
+    {
+     "name": "ANSIBLE_COLOR_DOC_PLUGIN"
+    }
+   ],
+   "ini": [
+    {
+     "key": "doc_plugin",
+     "section": "colors"
+    }
+   ],
+   "version_added": "2.18"
+  },
+  "CONNECTION_PASSWORD_FILE": {
+   "name": "Connection password file",
+   "default": null,
+   "description": "The password file to use for the connection plugin. ``--connection-password-file``.",
+   "env": [
+    {
+     "name": "ANSIBLE_CONNECTION_PASSWORD_FILE"
+    }
+   ],
+   "ini": [
+    {
+     "key": "connection_password_file",
+     "section": "defaults"
+    }
+   ],
+   "type": "path",
+   "version_added": "2.12"
+  },
+  "COVERAGE_REMOTE_OUTPUT": {
+   "name": "Sets the output directory and filename prefix to generate coverage run info.",
+   "description": [
+    "Sets the output directory on the remote host to generate coverage reports into.",
+    "Currently only used for remote coverage on PowerShell modules.",
+    "This is for internal use only."
+   ],
+   "env": [
+    {
+     "name": "_ANSIBLE_COVERAGE_REMOTE_OUTPUT"
+    }
+   ],
+   "vars": [
+    {
+     "name": "_ansible_coverage_remote_output"
+    }
+   ],
+   "type": "str",
+   "version_added": "2.9"
+  },
+  "COVERAGE_REMOTE_PATHS": {
+   "name": "Sets the list of paths to run coverage for.",
+   "description": [
+    "A list of paths for files on the Ansible controller to run coverage for when executing on the remote host.",
+    "Only files that match the path glob will have their coverage collected.",
+    "Multiple path globs can be specified and are separated by ``:``.",
+    "Currently only used for remote coverage on PowerShell modules.",
+    "This is for internal use only."
+   ],
+   "default": "*",
+   "env": [
+    {
+     "name": "_ANSIBLE_COVERAGE_REMOTE_PATH_FILTER"
+    }
+   ],
+   "type": "str",
+   "version_added": "2.9"
+  },
+  "ACTION_WARNINGS": {
+   "name": "Toggle action warnings",
+   "default": true,
+   "description": [
+    "By default, Ansible will issue a warning when received from a task action (module or action plugin).",
+    "These warnings can be silenced by adjusting this setting to False."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_ACTION_WARNINGS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "action_warnings",
+     "section": "defaults"
+    }
+   ],
+   "type": "boolean",
+   "version_added": "2.5"
+  },
+  "LOCALHOST_WARNING": {
+   "name": "Warning when using implicit inventory with only localhost",
+   "default": true,
+   "description": [
+    "By default, Ansible will issue a warning when there are no hosts in the inventory.",
+    "These warnings can be silenced by adjusting this setting to False."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_LOCALHOST_WARNING"
+    }
+   ],
+   "ini": [
+    {
+     "key": "localhost_warning",
+     "section": "defaults"
+    }
+   ],
+   "type": "boolean",
+   "version_added": "2.6"
+  },
+  "LOG_VERBOSITY": {
+   "name": "Default log verbosity",
+   "description": [
+    "This will set log verbosity if higher than the normal display verbosity, otherwise it will match that."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_LOG_VERBOSITY"
+    }
+   ],
+   "ini": [
+    {
+     "key": "log_verbosity",
+     "section": "defaults"
+    }
+   ],
+   "type": "int",
+   "version_added": "2.17"
+  },
+  "INVENTORY_UNPARSED_WARNING": {
+   "name": "Warning when no inventory files can be parsed, resulting in an implicit inventory with only localhost",
+   "default": true,
+   "description": [
+    "By default, Ansible will issue a warning when no inventory was loaded and notes that it will use an implicit localhost-only inventory.",
+    "These warnings can be silenced by adjusting this setting to False."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_INVENTORY_UNPARSED_WARNING"
+    }
+   ],
+   "ini": [
+    {
+     "key": "inventory_unparsed_warning",
+     "section": "inventory"
+    }
+   ],
+   "type": "boolean",
+   "version_added": "2.14"
+  },
+  "DOC_FRAGMENT_PLUGIN_PATH": {
+   "name": "documentation fragment plugins path",
+   "default": "{{ ANSIBLE_HOME ~ \"/plugins/doc_fragments:/usr/share/ansible/plugins/doc_fragments\" }}",
+   "description": "Colon-separated paths in which Ansible will search for Documentation Fragments Plugins.",
+   "env": [
+    {
+     "name": "ANSIBLE_DOC_FRAGMENT_PLUGINS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "doc_fragment_plugins",
+     "section": "defaults"
+    }
+   ],
+   "type": "pathspec"
+  },
+  "DEFAULT_ACTION_PLUGIN_PATH": {
+   "name": "Action plugins path",
+   "default": "{{ ANSIBLE_HOME ~ \"/plugins/action:/usr/share/ansible/plugins/action\" }}",
+   "description": "Colon-separated paths in which Ansible will search for Action Plugins.",
+   "env": [
+    {
+     "name": "ANSIBLE_ACTION_PLUGINS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "action_plugins",
+     "section": "defaults"
+    }
+   ],
+   "type": "pathspec",
+   "yaml": {
+    "key": "plugins.action.path"
+   }
+  },
+  "DEFAULT_ALLOW_UNSAFE_LOOKUPS": {
+   "name": "Allow unsafe lookups",
+   "default": false,
+   "description": [
+    "When enabled, this option allows lookup plugins (whether used in variables as ``{{lookup('foo')}}`` or as a loop as with_foo) to return data that is not marked 'unsafe'.",
+    "By default, such data is marked as unsafe to prevent the templating engine from evaluating any jinja2 templating language, as this could represent a security risk. This option is provided to allow for backward compatibility, however, users should first consider adding allow_unsafe=True to any lookups that may be expected to contain data that may be run through the templating engine late."
+   ],
+   "env": [],
+   "ini": [
+    {
+     "key": "allow_unsafe_lookups",
+     "section": "defaults"
+    }
+   ],
+   "type": "boolean",
+   "version_added": "2.2.3",
+   "deprecated": {
+    "why": "This option is no longer used in the Ansible Core code base.",
+    "version": "2.23",
+    "alternatives": "Lookup plugins are responsible for tagging strings containing templates to allow evaluation as a template."
+   }
+  },
+  "DEFAULT_ASK_PASS": {
+   "name": "Ask for the login password",
+   "default": false,
+   "description": [
+    "This controls whether an Ansible playbook should prompt for a login password. If using SSH keys for authentication, you probably do not need to change this setting."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_ASK_PASS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "ask_pass",
+     "section": "defaults"
+    }
+   ],
+   "type": "boolean",
+   "yaml": {
+    "key": "defaults.ask_pass"
+   }
+  },
+  "DEFAULT_ASK_VAULT_PASS": {
+   "name": "Ask for the vault password(s)",
+   "default": false,
+   "description": [
+    "This controls whether an Ansible playbook should prompt for a vault password."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_ASK_VAULT_PASS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "ask_vault_pass",
+     "section": "defaults"
+    }
+   ],
+   "type": "boolean"
+  },
+  "DEFAULT_BECOME": {
+   "name": "Enable privilege escalation (become)",
+   "default": false,
+   "description": "Toggles the use of privilege escalation, allowing you to 'become' another user after login.",
+   "env": [
+    {
+     "name": "ANSIBLE_BECOME"
+    }
+   ],
+   "ini": [
+    {
+     "key": "become",
+     "section": "privilege_escalation"
+    }
+   ],
+   "type": "boolean"
+  },
+  "DEFAULT_BECOME_ASK_PASS": {
+   "name": "Ask for the privilege escalation (become) password",
+   "default": false,
+   "description": "Toggle to prompt for privilege escalation password.",
+   "env": [
+    {
+     "name": "ANSIBLE_BECOME_ASK_PASS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "become_ask_pass",
+     "section": "privilege_escalation"
+    }
+   ],
+   "type": "boolean"
+  },
+  "DEFAULT_BECOME_METHOD": {
+   "name": "Choose privilege escalation method",
+   "default": "sudo",
+   "description": "Privilege escalation method to use when `become` is enabled.",
+   "env": [
+    {
+     "name": "ANSIBLE_BECOME_METHOD"
+    }
+   ],
+   "ini": [
+    {
+     "section": "privilege_escalation",
+     "key": "become_method"
+    }
+   ]
+  },
+  "DEFAULT_BECOME_EXE": {
+   "name": "Choose 'become' executable",
+   "default": null,
+   "description": "executable to use for privilege escalation, otherwise Ansible will depend on PATH.",
+   "env": [
+    {
+     "name": "ANSIBLE_BECOME_EXE"
+    }
+   ],
+   "ini": [
+    {
+     "key": "become_exe",
+     "section": "privilege_escalation"
+    }
+   ]
+  },
+  "DEFAULT_BECOME_FLAGS": {
+   "name": "Set 'become' executable options",
+   "default": "",
+   "description": "Flags to pass to the privilege escalation executable.",
+   "env": [
+    {
+     "name": "ANSIBLE_BECOME_FLAGS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "become_flags",
+     "section": "privilege_escalation"
+    }
+   ]
+  },
+  "BECOME_PLUGIN_PATH": {
+   "name": "Become plugins path",
+   "default": "{{ ANSIBLE_HOME ~ \"/plugins/become:/usr/share/ansible/plugins/become\" }}",
+   "description": "Colon-separated paths in which Ansible will search for Become Plugins.",
+   "env": [
+    {
+     "name": "ANSIBLE_BECOME_PLUGINS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "become_plugins",
+     "section": "defaults"
+    }
+   ],
+   "type": "pathspec",
+   "version_added": "2.8"
+  },
+  "DEFAULT_BECOME_USER": {
+   "name": "Set the user you 'become' via privilege escalation",
+   "default": "root",
+   "description": "The user your login/remote user 'becomes' when using privilege escalation, most systems will use 'root' when no user is specified.",
+   "env": [
+    {
+     "name": "ANSIBLE_BECOME_USER"
+    }
+   ],
+   "ini": [
+    {
+     "key": "become_user",
+     "section": "privilege_escalation"
+    }
+   ],
+   "yaml": {
+    "key": "become.user"
+   }
+  },
+  "DEFAULT_CACHE_PLUGIN_PATH": {
+   "name": "Cache Plugins Path",
+   "default": "{{ ANSIBLE_HOME ~ \"/plugins/cache:/usr/share/ansible/plugins/cache\" }}",
+   "description": "Colon-separated paths in which Ansible will search for Cache Plugins.",
+   "env": [
+    {
+     "name": "ANSIBLE_CACHE_PLUGINS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "cache_plugins",
+     "section": "defaults"
+    }
+   ],
+   "type": "pathspec"
+  },
+  "DEFAULT_CALLBACK_PLUGIN_PATH": {
+   "name": "Callback Plugins Path",
+   "default": "{{ ANSIBLE_HOME ~ \"/plugins/callback:/usr/share/ansible/plugins/callback\" }}",
+   "description": "Colon-separated paths in which Ansible will search for Callback Plugins.",
+   "env": [
+    {
+     "name": "ANSIBLE_CALLBACK_PLUGINS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "callback_plugins",
+     "section": "defaults"
+    }
+   ],
+   "type": "pathspec",
+   "yaml": {
+    "key": "plugins.callback.path"
+   }
+  },
   "CALLBACKS_ENABLED": {
+   "name": "Enable callback plugins that require it.",
    "default": [],
    "description": [
     "List of enabled callbacks, not all callbacks need enabling, but many of those shipped with Ansible do as we don't want them activated by default."
@@ -474,727 +1372,10 @@
      "version_added": "2.11"
     }
    ],
-   "name": "Enable callback plugins that require it.",
    "type": "list"
   },
-  "COLLECTIONS_ON_ANSIBLE_VERSION_MISMATCH": {
-   "choices": {
-    "error": "issue a 'fatal' error and stop the play",
-    "ignore": "just continue silently",
-    "warning": "issue a warning but continue"
-   },
-   "default": "warning",
-   "description": [
-    "When a collection is loaded that does not support the running Ansible version (with the collection metadata key `requires_ansible`)."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_COLLECTIONS_ON_ANSIBLE_VERSION_MISMATCH"
-    }
-   ],
-   "ini": [
-    {
-     "key": "collections_on_ansible_version_mismatch",
-     "section": "defaults"
-    }
-   ],
-   "name": "Defines behavior when loading a collection that does not support the current Ansible version"
-  },
-  "COLLECTIONS_PATHS": {
-   "default": "{{ ANSIBLE_HOME ~ \"/collections:/usr/share/ansible/collections\" }}",
-   "description": "Colon-separated paths in which Ansible will search for collections content. Collections must be in nested *subdirectories*, not directly in these directories. For example, if ``COLLECTIONS_PATHS`` includes ``'{{ ANSIBLE_HOME ~ \"/collections\" }}'``, and you want to add ``my.collection`` to that directory, it must be saved as ``'{{ ANSIBLE_HOME ~ \"/collections/ansible_collections/my/collection\" }}'``.\n",
-   "env": [
-    {
-     "name": "ANSIBLE_COLLECTIONS_PATH",
-     "version_added": "2.10"
-    }
-   ],
-   "ini": [
-    {
-     "key": "collections_path",
-     "section": "defaults",
-     "version_added": "2.10"
-    }
-   ],
-   "name": "An ordered list of root paths for loading installed Ansible collections content.",
-   "type": "pathspec"
-  },
-  "COLLECTIONS_SCAN_SYS_PATH": {
-   "default": true,
-   "description": "A boolean to enable or disable scanning the sys.path for installed collections.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLLECTIONS_SCAN_SYS_PATH"
-    }
-   ],
-   "ini": [
-    {
-     "key": "collections_scan_sys_path",
-     "section": "defaults"
-    }
-   ],
-   "name": "Scan PYTHONPATH for installed collections",
-   "type": "boolean"
-  },
-  "COLOR_CHANGED": {
-   "default": "yellow",
-   "description": "Defines the color to use on 'Changed' task status.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_CHANGED"
-    }
-   ],
-   "ini": [
-    {
-     "key": "changed",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for 'changed' task status"
-  },
-  "COLOR_CONSOLE_PROMPT": {
-   "default": "white",
-   "description": "Defines the default color to use for ansible-console.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_CONSOLE_PROMPT"
-    }
-   ],
-   "ini": [
-    {
-     "key": "console_prompt",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for ansible-console's prompt task status",
-   "version_added": "2.7"
-  },
-  "COLOR_DEBUG": {
-   "default": "dark gray",
-   "description": "Defines the color to use when emitting debug messages.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DEBUG"
-    }
-   ],
-   "ini": [
-    {
-     "key": "debug",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for debug statements"
-  },
-  "COLOR_DEPRECATE": {
-   "default": "purple",
-   "description": "Defines the color to use when emitting deprecation messages.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DEPRECATE"
-    }
-   ],
-   "ini": [
-    {
-     "key": "deprecate",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for deprecation messages"
-  },
-  "COLOR_DIFF_ADD": {
-   "default": "green",
-   "description": "Defines the color to use when showing added lines in diffs.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DIFF_ADD"
-    }
-   ],
-   "ini": [
-    {
-     "key": "diff_add",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for diff added display",
-   "yaml": {
-    "key": "display.colors.diff.add"
-   }
-  },
-  "COLOR_DIFF_LINES": {
-   "default": "cyan",
-   "description": "Defines the color to use when showing diffs.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DIFF_LINES"
-    }
-   ],
-   "ini": [
-    {
-     "key": "diff_lines",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for diff lines display"
-  },
-  "COLOR_DIFF_REMOVE": {
-   "default": "red",
-   "description": "Defines the color to use when showing removed lines in diffs.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DIFF_REMOVE"
-    }
-   ],
-   "ini": [
-    {
-     "key": "diff_remove",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for diff removed display"
-  },
-  "COLOR_DOC_CONSTANT": {
-   "default": "dark gray",
-   "description": "Defines the color to use when emitting a constant in the ansible-doc output.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DOC_CONSTANT"
-    }
-   ],
-   "ini": [
-    {
-     "key": "doc_constant",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for constant in ansible-doc output",
-   "version_added": "2.18"
-  },
-  "COLOR_DOC_DEPRECATED": {
-   "default": "magenta",
-   "description": "Defines the color to use when emitting a deprecated value in the ansible-doc output.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DOC_DEPRECATED"
-    }
-   ],
-   "ini": [
-    {
-     "key": "doc_deprecated",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for deprecated value in ansible-doc output",
-   "version_added": "2.18"
-  },
-  "COLOR_DOC_LINK": {
-   "default": "cyan",
-   "description": "Defines the color to use when emitting a link in the ansible-doc output.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DOC_LINK"
-    }
-   ],
-   "ini": [
-    {
-     "key": "doc_link",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for Link in ansible-doc output",
-   "version_added": "2.18"
-  },
-  "COLOR_DOC_MODULE": {
-   "default": "yellow",
-   "description": "Defines the color to use when emitting a module name in the ansible-doc output.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DOC_MODULE"
-    }
-   ],
-   "ini": [
-    {
-     "key": "doc_module",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for module name in the ansible-doc output",
-   "version_added": "2.18"
-  },
-  "COLOR_DOC_PLUGIN": {
-   "default": "yellow",
-   "description": "Defines the color to use when emitting a plugin name in the ansible-doc output.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DOC_PLUGIN"
-    }
-   ],
-   "ini": [
-    {
-     "key": "doc_plugin",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for the plugin in ansible-doc output",
-   "version_added": "2.18"
-  },
-  "COLOR_DOC_REFERENCE": {
-   "default": "magenta",
-   "description": "Defines the color to use when emitting cross-reference in the ansible-doc output.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_DOC_REFERENCE"
-    }
-   ],
-   "ini": [
-    {
-     "key": "doc_reference",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for cross-reference in the ansible-doc output",
-   "version_added": "2.18"
-  },
-  "COLOR_ERROR": {
-   "default": "red",
-   "description": "Defines the color to use when emitting error messages.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_ERROR"
-    }
-   ],
-   "ini": [
-    {
-     "key": "error",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for error messages",
-   "yaml": {
-    "key": "colors.error"
-   }
-  },
-  "COLOR_HIGHLIGHT": {
-   "default": "white",
-   "description": "Defines the color to use for highlighting.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_HIGHLIGHT"
-    }
-   ],
-   "ini": [
-    {
-     "key": "highlight",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for highlighting"
-  },
-  "COLOR_INCLUDED": {
-   "default": "cyan",
-   "description": "Defines the color to use when showing 'Included' task status.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_INCLUDED"
-    }
-   ],
-   "ini": [
-    {
-     "key": "included",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for 'included' task status",
-   "version_added": "2.18"
-  },
-  "COLOR_OK": {
-   "default": "green",
-   "description": "Defines the color to use when showing 'OK' task status.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_OK"
-    }
-   ],
-   "ini": [
-    {
-     "key": "ok",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for 'ok' task status"
-  },
-  "COLOR_SKIP": {
-   "default": "cyan",
-   "description": "Defines the color to use when showing 'Skipped' task status.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_SKIP"
-    }
-   ],
-   "ini": [
-    {
-     "key": "skip",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for 'skip' task status"
-  },
-  "COLOR_UNREACHABLE": {
-   "default": "bright red",
-   "description": "Defines the color to use on 'Unreachable' status.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_UNREACHABLE"
-    }
-   ],
-   "ini": [
-    {
-     "key": "unreachable",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for 'unreachable' host state"
-  },
-  "COLOR_VERBOSE": {
-   "default": "blue",
-   "description": "Defines the color to use when emitting verbose messages. In other words, those that show with '-v's.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_VERBOSE"
-    }
-   ],
-   "ini": [
-    {
-     "key": "verbose",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for verbose messages"
-  },
-  "COLOR_WARN": {
-   "default": "bright purple",
-   "description": "Defines the color to use when emitting warning messages.",
-   "env": [
-    {
-     "name": "ANSIBLE_COLOR_WARN"
-    }
-   ],
-   "ini": [
-    {
-     "key": "warn",
-     "section": "colors"
-    }
-   ],
-   "name": "Color for warning messages"
-  },
-  "CONNECTION_FACTS_MODULES": {
-   "default": {
-    "arista.eos.eos": "arista.eos.eos_facts",
-    "asa": "ansible.legacy.asa_facts",
-    "cisco.asa.asa": "cisco.asa.asa_facts",
-    "cisco.ios.ios": "cisco.ios.ios_facts",
-    "cisco.iosxr.iosxr": "cisco.iosxr.iosxr_facts",
-    "cisco.nxos.nxos": "cisco.nxos.nxos_facts",
-    "community.network.ironware": "community.network.ironware_facts",
-    "eos": "ansible.legacy.eos_facts",
-    "exos": "ansible.legacy.exos_facts",
-    "extreme.exos.exos": "extreme.exos.exos_facts",
-    "extreme.slxos.slxos": "extreme.slxos.slxos_facts",
-    "extreme.voss.voss": "extreme.voss.voss_facts",
-    "frr": "ansible.legacy.frr_facts",
-    "frr.frr.frr": "frr.frr.frr_facts",
-    "ios": "ansible.legacy.ios_facts",
-    "iosxr": "ansible.legacy.iosxr_facts",
-    "ironware": "ansible.legacy.ironware_facts",
-    "junipernetworks.junos.junos": "junipernetworks.junos.junos_facts",
-    "junos": "ansible.legacy.junos_facts",
-    "nxos": "ansible.legacy.nxos_facts",
-    "slxos": "ansible.legacy.slxos_facts",
-    "voss": "ansible.legacy.voss_facts",
-    "vyos": "ansible.legacy.vyos_facts",
-    "vyos.vyos.vyos": "vyos.vyos.vyos_facts"
-   },
-   "description": "Which modules to run during a play's fact gathering stage based on connection",
-   "name": "Map of connections to fact modules",
-   "type": "dict"
-  },
-  "CONNECTION_PASSWORD_FILE": {
-   "default": null,
-   "description": "The password file to use for the connection plugin. ``--connection-password-file``.",
-   "env": [
-    {
-     "name": "ANSIBLE_CONNECTION_PASSWORD_FILE"
-    }
-   ],
-   "ini": [
-    {
-     "key": "connection_password_file",
-     "section": "defaults"
-    }
-   ],
-   "name": "Connection password file",
-   "type": "path",
-   "version_added": "2.12"
-  },
-  "COVERAGE_REMOTE_OUTPUT": {
-   "description": [
-    "Sets the output directory on the remote host to generate coverage reports into.",
-    "Currently only used for remote coverage on PowerShell modules.",
-    "This is for internal use only."
-   ],
-   "env": [
-    {
-     "name": "_ANSIBLE_COVERAGE_REMOTE_OUTPUT"
-    }
-   ],
-   "name": "Sets the output directory and filename prefix to generate coverage run info.",
-   "type": "str",
-   "vars": [
-    {
-     "name": "_ansible_coverage_remote_output"
-    }
-   ],
-   "version_added": "2.9"
-  },
-  "COVERAGE_REMOTE_PATHS": {
-   "default": "*",
-   "description": [
-    "A list of paths for files on the Ansible controller to run coverage for when executing on the remote host.",
-    "Only files that match the path glob will have their coverage collected.",
-    "Multiple path globs can be specified and are separated by ``:``.",
-    "Currently only used for remote coverage on PowerShell modules.",
-    "This is for internal use only."
-   ],
-   "env": [
-    {
-     "name": "_ANSIBLE_COVERAGE_REMOTE_PATH_FILTER"
-    }
-   ],
-   "name": "Sets the list of paths to run coverage for.",
-   "type": "str",
-   "version_added": "2.9"
-  },
-  "DEFAULT_ACTION_PLUGIN_PATH": {
-   "default": "{{ ANSIBLE_HOME ~ \"/plugins/action:/usr/share/ansible/plugins/action\" }}",
-   "description": "Colon-separated paths in which Ansible will search for Action Plugins.",
-   "env": [
-    {
-     "name": "ANSIBLE_ACTION_PLUGINS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "action_plugins",
-     "section": "defaults"
-    }
-   ],
-   "name": "Action plugins path",
-   "type": "pathspec",
-   "yaml": {
-    "key": "plugins.action.path"
-   }
-  },
-  "DEFAULT_ALLOW_UNSAFE_LOOKUPS": {
-   "default": false,
-   "deprecated": {
-    "alternatives": "Lookup plugins are responsible for tagging strings containing templates to allow evaluation as a template.",
-    "version": "2.23",
-    "why": "This option is no longer used in the Ansible Core code base."
-   },
-   "description": [
-    "When enabled, this option allows lookup plugins (whether used in variables as ``{{lookup('foo')}}`` or as a loop as with_foo) to return data that is not marked 'unsafe'.",
-    "By default, such data is marked as unsafe to prevent the templating engine from evaluating any jinja2 templating language, as this could represent a security risk. This option is provided to allow for backward compatibility, however, users should first consider adding allow_unsafe=True to any lookups that may be expected to contain data that may be run through the templating engine late."
-   ],
-   "env": [],
-   "ini": [
-    {
-     "key": "allow_unsafe_lookups",
-     "section": "defaults"
-    }
-   ],
-   "name": "Allow unsafe lookups",
-   "type": "boolean",
-   "version_added": "2.2.3"
-  },
-  "DEFAULT_ASK_PASS": {
-   "default": false,
-   "description": [
-    "This controls whether an Ansible playbook should prompt for a login password. If using SSH keys for authentication, you probably do not need to change this setting."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_ASK_PASS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "ask_pass",
-     "section": "defaults"
-    }
-   ],
-   "name": "Ask for the login password",
-   "type": "boolean",
-   "yaml": {
-    "key": "defaults.ask_pass"
-   }
-  },
-  "DEFAULT_ASK_VAULT_PASS": {
-   "default": false,
-   "description": [
-    "This controls whether an Ansible playbook should prompt for a vault password."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_ASK_VAULT_PASS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "ask_vault_pass",
-     "section": "defaults"
-    }
-   ],
-   "name": "Ask for the vault password(s)",
-   "type": "boolean"
-  },
-  "DEFAULT_BECOME": {
-   "default": false,
-   "description": "Toggles the use of privilege escalation, allowing you to 'become' another user after login.",
-   "env": [
-    {
-     "name": "ANSIBLE_BECOME"
-    }
-   ],
-   "ini": [
-    {
-     "key": "become",
-     "section": "privilege_escalation"
-    }
-   ],
-   "name": "Enable privilege escalation (become)",
-   "type": "boolean"
-  },
-  "DEFAULT_BECOME_ASK_PASS": {
-   "default": false,
-   "description": "Toggle to prompt for privilege escalation password.",
-   "env": [
-    {
-     "name": "ANSIBLE_BECOME_ASK_PASS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "become_ask_pass",
-     "section": "privilege_escalation"
-    }
-   ],
-   "name": "Ask for the privilege escalation (become) password",
-   "type": "boolean"
-  },
-  "DEFAULT_BECOME_EXE": {
-   "default": null,
-   "description": "executable to use for privilege escalation, otherwise Ansible will depend on PATH.",
-   "env": [
-    {
-     "name": "ANSIBLE_BECOME_EXE"
-    }
-   ],
-   "ini": [
-    {
-     "key": "become_exe",
-     "section": "privilege_escalation"
-    }
-   ],
-   "name": "Choose 'become' executable"
-  },
-  "DEFAULT_BECOME_FLAGS": {
-   "default": "",
-   "description": "Flags to pass to the privilege escalation executable.",
-   "env": [
-    {
-     "name": "ANSIBLE_BECOME_FLAGS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "become_flags",
-     "section": "privilege_escalation"
-    }
-   ],
-   "name": "Set 'become' executable options"
-  },
-  "DEFAULT_BECOME_METHOD": {
-   "default": "sudo",
-   "description": "Privilege escalation method to use when `become` is enabled.",
-   "env": [
-    {
-     "name": "ANSIBLE_BECOME_METHOD"
-    }
-   ],
-   "ini": [
-    {
-     "key": "become_method",
-     "section": "privilege_escalation"
-    }
-   ],
-   "name": "Choose privilege escalation method"
-  },
-  "DEFAULT_BECOME_USER": {
-   "default": "root",
-   "description": "The user your login/remote user 'becomes' when using privilege escalation, most systems will use 'root' when no user is specified.",
-   "env": [
-    {
-     "name": "ANSIBLE_BECOME_USER"
-    }
-   ],
-   "ini": [
-    {
-     "key": "become_user",
-     "section": "privilege_escalation"
-    }
-   ],
-   "name": "Set the user you 'become' via privilege escalation",
-   "yaml": {
-    "key": "become.user"
-   }
-  },
-  "DEFAULT_CACHE_PLUGIN_PATH": {
-   "default": "{{ ANSIBLE_HOME ~ \"/plugins/cache:/usr/share/ansible/plugins/cache\" }}",
-   "description": "Colon-separated paths in which Ansible will search for Cache Plugins.",
-   "env": [
-    {
-     "name": "ANSIBLE_CACHE_PLUGINS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "cache_plugins",
-     "section": "defaults"
-    }
-   ],
-   "name": "Cache Plugins Path",
-   "type": "pathspec"
-  },
-  "DEFAULT_CALLBACK_PLUGIN_PATH": {
-   "default": "{{ ANSIBLE_HOME ~ \"/plugins/callback:/usr/share/ansible/plugins/callback\" }}",
-   "description": "Colon-separated paths in which Ansible will search for Callback Plugins.",
-   "env": [
-    {
-     "name": "ANSIBLE_CALLBACK_PLUGINS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "callback_plugins",
-     "section": "defaults"
-    }
-   ],
-   "name": "Callback Plugins Path",
-   "type": "pathspec",
-   "yaml": {
-    "key": "plugins.callback.path"
-   }
-  },
   "DEFAULT_CLICONF_PLUGIN_PATH": {
+   "name": "Cliconf Plugins Path",
    "default": "{{ ANSIBLE_HOME ~ \"/plugins/cliconf:/usr/share/ansible/plugins/cliconf\" }}",
    "description": "Colon-separated paths in which Ansible will search for Cliconf Plugins.",
    "env": [
@@ -1208,10 +1389,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Cliconf Plugins Path",
    "type": "pathspec"
   },
   "DEFAULT_CONNECTION_PLUGIN_PATH": {
+   "name": "Connection Plugins Path",
    "default": "{{ ANSIBLE_HOME ~ \"/plugins/connection:/usr/share/ansible/plugins/connection\" }}",
    "description": "Colon-separated paths in which Ansible will search for Connection Plugins.",
    "env": [
@@ -1225,13 +1406,13 @@
      "section": "defaults"
     }
    ],
-   "name": "Connection Plugins Path",
    "type": "pathspec",
    "yaml": {
     "key": "plugins.connection.path"
    }
   },
   "DEFAULT_DEBUG": {
+   "name": "Debug mode",
    "default": false,
    "description": [
     "Toggles debug output in Ansible. This is *very* verbose and can hinder multiprocessing. Debug output can also include secret information despite no_log settings being enabled, which means debug mode should not be used in production."
@@ -1247,10 +1428,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Debug mode",
    "type": "boolean"
   },
   "DEFAULT_EXECUTABLE": {
+   "name": "Target shell executable",
    "default": "/bin/sh",
    "description": [
     "This indicates the command to use to spawn a shell under, which is required for Ansible's execution needs on a target. Users may need to change this in rare instances when shell usage is constrained, but in most cases, it may be left as is."
@@ -1265,10 +1446,10 @@
      "key": "executable",
      "section": "defaults"
     }
-   ],
-   "name": "Target shell executable"
+   ]
   },
   "DEFAULT_FILTER_PLUGIN_PATH": {
+   "name": "Jinja2 Filter Plugins Path",
    "default": "{{ ANSIBLE_HOME ~ \"/plugins/filter:/usr/share/ansible/plugins/filter\" }}",
    "description": "Colon-separated paths in which Ansible will search for Jinja2 Filter Plugins.",
    "env": [
@@ -1282,10 +1463,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Jinja2 Filter Plugins Path",
    "type": "pathspec"
   },
   "DEFAULT_FORCE_HANDLERS": {
+   "name": "Force handlers to run after failure",
    "default": false,
    "description": [
     "This option controls if notified handlers run on a host even if a failure occurs on that host.",
@@ -1303,11 +1484,11 @@
      "section": "defaults"
     }
    ],
-   "name": "Force handlers to run after failure",
    "type": "boolean",
    "version_added": "1.9.1"
   },
   "DEFAULT_FORKS": {
+   "name": "Number of task forks",
    "default": 5,
    "description": "Maximum number of forks Ansible will use to execute tasks on target hosts.",
    "env": [
@@ -1321,15 +1502,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Number of task forks",
    "type": "integer"
   },
   "DEFAULT_GATHERING": {
-   "choices": {
-    "explicit": "facts will not be gathered unless directly requested in the play.",
-    "implicit": "the cache plugin will be ignored and facts will be gathered per play unless 'gather_facts: False' is set.",
-    "smart": "each new host that has no facts discovered will be scanned, but if the same host is addressed in multiple plays it will not be contacted again in the run."
-   },
+   "name": "Gathering behaviour",
    "default": "implicit",
    "description": [
     "This setting controls the default policy of fact gathering (facts discovered about remote systems).",
@@ -1346,15 +1522,21 @@
      "section": "defaults"
     }
    ],
-   "name": "Gathering behaviour",
-   "version_added": "1.6"
+   "version_added": "1.6",
+   "choices": {
+    "implicit": "the cache plugin will be ignored and facts will be gathered per play unless 'gather_facts: False' is set.",
+    "explicit": "facts will not be gathered unless directly requested in the play.",
+    "smart": "each new host that has no facts discovered will be scanned, but if the same host is addressed in multiple plays it will not be contacted again in the run."
+   }
   },
   "DEFAULT_HASH_BEHAVIOUR": {
-   "choices": {
-    "merge": "Any dictionary variable will be recursively merged with new definitions across the different variable definition sources.",
-    "replace": "Any variable that is defined more than once is overwritten using the order from variable precedence rules (highest wins)."
-   },
+   "name": "Hash merge behaviour",
    "default": "replace",
+   "type": "string",
+   "choices": {
+    "replace": "Any variable that is defined more than once is overwritten using the order from variable precedence rules (highest wins).",
+    "merge": "Any dictionary variable will be recursively merged with new definitions across the different variable definition sources."
+   },
    "description": [
     "This setting controls how duplicate definitions of dictionary variables (aka hash, map, associative array) are handled in Ansible.",
     "This does not affect variables whose values are scalars (integers, strings) or arrays.",
@@ -1376,11 +1558,10 @@
      "key": "hash_behaviour",
      "section": "defaults"
     }
-   ],
-   "name": "Hash merge behaviour",
-   "type": "string"
+   ]
   },
   "DEFAULT_HOST_LIST": {
+   "name": "Inventory Source",
    "default": [
     "/etc/ansible/hosts"
    ],
@@ -1397,13 +1578,13 @@
      "section": "defaults"
     }
    ],
-   "name": "Inventory Source",
    "type": "pathlist",
    "yaml": {
     "key": "defaults.inventory"
    }
   },
   "DEFAULT_HTTPAPI_PLUGIN_PATH": {
+   "name": "HttpApi Plugins Path",
    "default": "{{ ANSIBLE_HOME ~ \"/plugins/httpapi:/usr/share/ansible/plugins/httpapi\" }}",
    "description": "Colon-separated paths in which Ansible will search for HttpApi Plugins.",
    "env": [
@@ -1417,15 +1598,11 @@
      "section": "defaults"
     }
    ],
-   "name": "HttpApi Plugins Path",
    "type": "pathspec"
   },
   "DEFAULT_INTERNAL_POLL_INTERVAL": {
+   "name": "Internal poll interval",
    "default": 0.001,
-   "description": [
-    "This sets the interval (in seconds) of Ansible internal processes polling each other. Lower values improve performance with large playbooks at the expense of extra CPU load. Higher values are more suitable for Ansible usage in automation scenarios when UI responsiveness is not required but CPU usage might be a concern.",
-    "The default corresponds to the value hardcoded in Ansible <= 2.1"
-   ],
    "env": [],
    "ini": [
     {
@@ -1433,11 +1610,15 @@
      "section": "defaults"
     }
    ],
-   "name": "Internal poll interval",
    "type": "float",
-   "version_added": "2.2"
+   "version_added": "2.2",
+   "description": [
+    "This sets the interval (in seconds) of Ansible internal processes polling each other. Lower values improve performance with large playbooks at the expense of extra CPU load. Higher values are more suitable for Ansible usage in automation scenarios when UI responsiveness is not required but CPU usage might be a concern.",
+    "The default corresponds to the value hardcoded in Ansible <= 2.1"
+   ]
   },
   "DEFAULT_INVENTORY_PLUGIN_PATH": {
+   "name": "Inventory Plugins Path",
    "default": "{{ ANSIBLE_HOME ~ \"/plugins/inventory:/usr/share/ansible/plugins/inventory\" }}",
    "description": "Colon-separated paths in which Ansible will search for Inventory Plugins.",
    "env": [
@@ -1451,16 +1632,12 @@
      "section": "defaults"
     }
    ],
-   "name": "Inventory Plugins Path",
    "type": "pathspec"
   },
   "DEFAULT_JINJA2_EXTENSIONS": {
+   "name": "Enabled Jinja2 extensions",
    "default": [],
-   "deprecated": {
-    "alternatives": "Ansible-supported Jinja plugins (tests, filters, lookups)",
-    "version": "2.23",
-    "why": "Jinja2 extensions have been deprecated"
-   },
+   "type": "list",
    "description": [
     "This is a developer-specific feature that allows enabling additional Jinja2 extensions.",
     "See the Jinja2 documentation for details. If you do not know what these do, you probably don't need to change this setting :)"
@@ -1476,16 +1653,15 @@
      "section": "defaults"
     }
    ],
-   "name": "Enabled Jinja2 extensions",
-   "type": "list"
+   "deprecated": {
+    "why": "Jinja2 extensions have been deprecated",
+    "version": "2.23",
+    "alternatives": "Ansible-supported Jinja plugins (tests, filters, lookups)"
+   }
   },
   "DEFAULT_JINJA2_NATIVE": {
+   "name": "Use Jinja2's NativeEnvironment for templating",
    "default": true,
-   "deprecated": {
-    "alternatives": "Jinja2 native mode is now the default and only option.",
-    "version": "2.23",
-    "why": "This option is no longer used in the Ansible Core code base."
-   },
    "description": "This option preserves variable types during template operations.",
    "env": [
     {
@@ -1498,14 +1674,19 @@
      "section": "defaults"
     }
    ],
-   "name": "Use Jinja2's NativeEnvironment for templating",
    "type": "boolean",
-   "version_added": 2.7,
    "yaml": {
     "key": "jinja2_native"
+   },
+   "version_added": 2.7,
+   "deprecated": {
+    "why": "This option is no longer used in the Ansible Core code base.",
+    "version": "2.23",
+    "alternatives": "Jinja2 native mode is now the default and only option."
    }
   },
   "DEFAULT_KEEP_REMOTE_FILES": {
+   "name": "Keep remote files",
    "default": false,
    "description": [
     "Enables/disables the cleaning up of the temporary files Ansible used to execute the tasks on the remote.",
@@ -1522,10 +1703,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Keep remote files",
    "type": "boolean"
   },
   "DEFAULT_LOAD_CALLBACK_PLUGINS": {
+   "name": "Load callbacks for adhoc",
    "default": false,
    "description": [
     "Controls whether callback plugins are loaded when running /usr/bin/ansible. This may be used to log activity from the command line, send notifications, and so on. Callback plugins are always loaded for ``ansible-playbook``."
@@ -1541,11 +1722,11 @@
      "section": "defaults"
     }
    ],
-   "name": "Load callbacks for adhoc",
    "type": "boolean",
    "version_added": "1.8"
   },
   "DEFAULT_LOCAL_TMP": {
+   "name": "Controller temporary directory",
    "default": "{{ ANSIBLE_HOME ~ \"/tmp\" }}",
    "description": "Temporary directory for Ansible to use on the controller.",
    "env": [
@@ -1559,27 +1740,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Controller temporary directory",
    "type": "tmppath"
   },
-  "DEFAULT_LOG_FILTER": {
-   "default": [],
-   "description": "List of logger names to filter out of the log file.",
-   "env": [
-    {
-     "name": "ANSIBLE_LOG_FILTER"
-    }
-   ],
-   "ini": [
-    {
-     "key": "log_filter",
-     "section": "defaults"
-    }
-   ],
-   "name": "Name filters for python logger",
-   "type": "list"
-  },
   "DEFAULT_LOG_PATH": {
+   "name": "Ansible log file path",
    "default": null,
    "description": [
     "File to which Ansible will log on the controller.",
@@ -1596,12 +1760,29 @@
      "section": "defaults"
     }
    ],
-   "name": "Ansible log file path",
    "type": "path"
   },
+  "DEFAULT_LOG_FILTER": {
+   "name": "Name filters for python logger",
+   "default": [],
+   "description": "List of logger names to filter out of the log file.",
+   "env": [
+    {
+     "name": "ANSIBLE_LOG_FILTER"
+    }
+   ],
+   "ini": [
+    {
+     "key": "log_filter",
+     "section": "defaults"
+    }
+   ],
+   "type": "list"
+  },
   "DEFAULT_LOOKUP_PLUGIN_PATH": {
-   "default": "{{ ANSIBLE_HOME ~ \"/plugins/lookup:/usr/share/ansible/plugins/lookup\" }}",
+   "name": "Lookup Plugins Path",
    "description": "Colon-separated paths in which Ansible will search for Lookup Plugins.",
+   "default": "{{ ANSIBLE_HOME ~ \"/plugins/lookup:/usr/share/ansible/plugins/lookup\" }}",
    "env": [
     {
      "name": "ANSIBLE_LOOKUP_PLUGINS"
@@ -1613,19 +1794,14 @@
      "section": "defaults"
     }
    ],
-   "name": "Lookup Plugins Path",
    "type": "pathspec",
    "yaml": {
     "key": "defaults.lookup_plugins"
    }
   },
   "DEFAULT_MANAGED_STR": {
+   "name": "Ansible managed",
    "default": "Ansible managed",
-   "deprecated": {
-    "alternatives": "Set the `ansible_managed` variable, or use any custom variable in templates.",
-    "version": "2.23",
-    "why": "The `ansible_managed` variable can be set just like any other variable, or a different variable can be used."
-   },
    "description": "Sets the macro for the 'ansible_managed' variable available for :ref:`ansible_collections.ansible.builtin.template_module` and :ref:`ansible_collections.ansible.windows.win_template_module`.  This is only relevant to those two modules.",
    "env": [],
    "ini": [
@@ -1634,12 +1810,17 @@
      "section": "defaults"
     }
    ],
-   "name": "Ansible managed",
    "yaml": {
     "key": "defaults.ansible_managed"
+   },
+   "deprecated": {
+    "why": "The `ansible_managed` variable can be set just like any other variable, or a different variable can be used.",
+    "version": "2.23",
+    "alternatives": "Set the `ansible_managed` variable, or use any custom variable in templates."
    }
   },
   "DEFAULT_MODULE_ARGS": {
+   "name": "Adhoc default arguments",
    "default": null,
    "description": [
     "This sets the default arguments to pass to the ``ansible`` adhoc binary if no ``-a`` is specified."
@@ -1654,10 +1835,10 @@
      "key": "module_args",
      "section": "defaults"
     }
-   ],
-   "name": "Adhoc default arguments"
+   ]
   },
   "DEFAULT_MODULE_COMPRESSION": {
+   "name": "Python module compression",
    "default": "ZIP_DEFLATED",
    "description": "Compression scheme to use when transferring Python modules to the target.",
    "env": [],
@@ -1667,7 +1848,6 @@
      "section": "defaults"
     }
    ],
-   "name": "Python module compression",
    "vars": [
     {
      "name": "ansible_module_compression"
@@ -1675,6 +1855,7 @@
    ]
   },
   "DEFAULT_MODULE_NAME": {
+   "name": "Default adhoc module",
    "default": "command",
    "description": "Module to use with the ``ansible`` AdHoc command, if none is specified via ``-m``.",
    "env": [],
@@ -1683,12 +1864,12 @@
      "key": "module_name",
      "section": "defaults"
     }
-   ],
-   "name": "Default adhoc module"
+   ]
   },
   "DEFAULT_MODULE_PATH": {
-   "default": "{{ ANSIBLE_HOME ~ \"/plugins/modules:/usr/share/ansible/plugins/modules\" }}",
+   "name": "Modules Path",
    "description": "Colon-separated paths in which Ansible will search for Modules.",
+   "default": "{{ ANSIBLE_HOME ~ \"/plugins/modules:/usr/share/ansible/plugins/modules\" }}",
    "env": [
     {
      "name": "ANSIBLE_LIBRARY"
@@ -1700,12 +1881,12 @@
      "section": "defaults"
     }
    ],
-   "name": "Modules Path",
    "type": "pathspec"
   },
   "DEFAULT_MODULE_UTILS_PATH": {
-   "default": "{{ ANSIBLE_HOME ~ \"/plugins/module_utils:/usr/share/ansible/plugins/module_utils\" }}",
+   "name": "Module Utils Path",
    "description": "Colon-separated paths in which Ansible will search for Module utils files, which are shared by modules.",
+   "default": "{{ ANSIBLE_HOME ~ \"/plugins/module_utils:/usr/share/ansible/plugins/module_utils\" }}",
    "env": [
     {
      "name": "ANSIBLE_MODULE_UTILS"
@@ -1717,10 +1898,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Module Utils Path",
    "type": "pathspec"
   },
   "DEFAULT_NETCONF_PLUGIN_PATH": {
+   "name": "Netconf Plugins Path",
    "default": "{{ ANSIBLE_HOME ~ \"/plugins/netconf:/usr/share/ansible/plugins/netconf\" }}",
    "description": "Colon-separated paths in which Ansible will search for Netconf Plugins.",
    "env": [
@@ -1734,10 +1915,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Netconf Plugins Path",
    "type": "pathspec"
   },
   "DEFAULT_NO_LOG": {
+   "name": "No log",
    "default": false,
    "description": "Toggle Ansible's display and logging of task details, mainly used to avoid security disclosures.",
    "env": [
@@ -1751,10 +1932,10 @@
      "section": "defaults"
     }
    ],
-   "name": "No log",
    "type": "boolean"
   },
   "DEFAULT_NO_TARGET_SYSLOG": {
+   "name": "No syslog on target",
    "default": false,
    "description": [
     "Toggle Ansible logging to syslog on the target when it executes tasks. On Windows hosts, this will disable a newer style PowerShell modules from writing to the event log."
@@ -1770,25 +1951,20 @@
      "section": "defaults"
     }
    ],
-   "name": "No syslog on target",
-   "type": "boolean",
    "vars": [
     {
      "name": "ansible_no_target_syslog",
      "version_added": "2.10"
     }
    ],
+   "type": "boolean",
    "yaml": {
     "key": "defaults.no_target_syslog"
    }
   },
   "DEFAULT_NULL_REPRESENTATION": {
+   "name": "Represent a null",
    "default": null,
-   "deprecated": {
-    "alternatives": "There is no alternative at the moment. A different mechanism would have to be implemented in the current code base.",
-    "version": "2.23",
-    "why": "This option is no longer used in the Ansible Core code base."
-   },
    "description": "What templating should return as a 'null' value. When not set it will let Jinja2 decide.",
    "env": [
     {
@@ -1801,10 +1977,15 @@
      "section": "defaults"
     }
    ],
-   "name": "Represent a null",
-   "type": "raw"
+   "type": "raw",
+   "deprecated": {
+    "why": "This option is no longer used in the Ansible Core code base.",
+    "version": "2.23",
+    "alternatives": "There is no alternative at the moment. A different mechanism would have to be implemented in the current code base."
+   }
   },
   "DEFAULT_POLL_INTERVAL": {
+   "name": "Async poll interval",
    "default": 15,
    "description": [
     "For asynchronous tasks in Ansible (covered in Asynchronous Actions and Polling), this is how often to check back on the status of those tasks when an explicit poll interval is not supplied. The default is a reasonably moderate 15 seconds which is a tradeoff between checking in frequently and providing a quick turnaround when something may have completed."
@@ -1820,10 +2001,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Async poll interval",
    "type": "integer"
   },
   "DEFAULT_PRIVATE_KEY_FILE": {
+   "name": "Private key file",
    "default": null,
    "description": [
     "Option for connections using a certificate or key file to authenticate, rather than an agent or passwords, you can set the default value here to avoid re-specifying ``--private-key`` with every invocation."
@@ -1839,10 +2020,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Private key file",
    "type": "path"
   },
   "DEFAULT_PRIVATE_ROLE_VARS": {
+   "name": "Private role variables",
    "default": false,
    "description": [
     "By default, imported roles publish their variables to the play and other roles, this setting can avoid that.",
@@ -1861,13 +2042,13 @@
      "section": "defaults"
     }
    ],
-   "name": "Private role variables",
    "type": "boolean",
    "yaml": {
     "key": "defaults.private_role_vars"
    }
   },
   "DEFAULT_REMOTE_PORT": {
+   "name": "Remote port",
    "default": null,
    "description": "Port to use in remote connections, when blank it will use the connection plugin default.",
    "env": [
@@ -1881,13 +2062,13 @@
      "section": "defaults"
     }
    ],
-   "name": "Remote port",
    "type": "integer",
    "yaml": {
     "key": "defaults.remote_port"
    }
   },
   "DEFAULT_REMOTE_USER": {
+   "name": "Login/Remote User",
    "description": [
     "Sets the login user for the target machines",
     "When blank it uses the connection plugin's default, normally the user currently executing Ansible."
@@ -1902,10 +2083,10 @@
      "key": "remote_user",
      "section": "defaults"
     }
-   ],
-   "name": "Login/Remote User"
+   ]
   },
   "DEFAULT_ROLES_PATH": {
+   "name": "Roles path",
    "default": "{{ ANSIBLE_HOME ~ \"/roles:/usr/share/ansible/roles:/etc/ansible/roles\" }}",
    "description": "Colon-separated paths in which Ansible will search for Roles.",
    "env": [
@@ -1920,13 +2101,13 @@
      "section": "defaults"
     }
    ],
-   "name": "Roles path",
    "type": "pathspec",
    "yaml": {
     "key": "defaults.roles_path"
    }
   },
   "DEFAULT_SELINUX_SPECIAL_FS": {
+   "name": "Problematic file systems",
    "default": [
     "fuse",
     "nfs",
@@ -1951,10 +2132,10 @@
      "section": "selinux"
     }
    ],
-   "name": "Problematic file systems",
    "type": "list"
   },
   "DEFAULT_STDOUT_CALLBACK": {
+   "name": "Main display callback plugin",
    "default": "default",
    "description": [
     "Set the main callback used to display Ansible output. You can only have one at a time.",
@@ -1971,10 +2152,76 @@
      "key": "stdout_callback",
      "section": "defaults"
     }
+   ]
+  },
+  "EDITOR": {
+   "name": "editor application to use",
+   "default": "vi",
+   "description": [
+    "for the cases in which Ansible needs to return a file within an editor, this chooses the application to use."
    ],
-   "name": "Main display callback plugin"
+   "ini": [
+    {
+     "section": "defaults",
+     "key": "editor",
+     "version_added": "2.15"
+    }
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_EDITOR",
+     "version_added": "2.15"
+    },
+    {
+     "name": "EDITOR"
+    }
+   ]
+  },
+  "ENABLE_TASK_DEBUGGER": {
+   "name": "Whether to enable the task debugger",
+   "default": false,
+   "description": [
+    "Whether or not to enable the task debugger, this previously was done as a strategy plugin.",
+    "Now all strategy plugins can inherit this behavior. The debugger defaults to activating when",
+    "a task is failed on unreachable. Use the debugger keyword for more flexibility."
+   ],
+   "type": "boolean",
+   "env": [
+    {
+     "name": "ANSIBLE_ENABLE_TASK_DEBUGGER"
+    }
+   ],
+   "ini": [
+    {
+     "key": "enable_task_debugger",
+     "section": "defaults"
+    }
+   ],
+   "version_added": "2.5"
+  },
+  "TASK_DEBUGGER_IGNORE_ERRORS": {
+   "name": "Whether a failed task with ignore_errors=True will still invoke the debugger",
+   "default": true,
+   "description": [
+    "This option defines whether the task debugger will be invoked on a failed task when ignore_errors=True is specified.",
+    "True specifies that the debugger will honor ignore_errors, and False will not honor ignore_errors."
+   ],
+   "type": "boolean",
+   "env": [
+    {
+     "name": "ANSIBLE_TASK_DEBUGGER_IGNORE_ERRORS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "task_debugger_ignore_errors",
+     "section": "defaults"
+    }
+   ],
+   "version_added": "2.7"
   },
   "DEFAULT_STRATEGY": {
+   "name": "Implied strategy",
    "default": "linear",
    "description": "Set the default strategy used for plays.",
    "env": [
@@ -1988,12 +2235,12 @@
      "section": "defaults"
     }
    ],
-   "name": "Implied strategy",
    "version_added": "2.3"
   },
   "DEFAULT_STRATEGY_PLUGIN_PATH": {
-   "default": "{{ ANSIBLE_HOME ~ \"/plugins/strategy:/usr/share/ansible/plugins/strategy\" }}",
+   "name": "Strategy Plugins Path",
    "description": "Colon-separated paths in which Ansible will search for Strategy Plugins.",
+   "default": "{{ ANSIBLE_HOME ~ \"/plugins/strategy:/usr/share/ansible/plugins/strategy\" }}",
    "env": [
     {
      "name": "ANSIBLE_STRATEGY_PLUGINS"
@@ -2005,7 +2252,6 @@
      "section": "defaults"
     }
    ],
-   "name": "Strategy Plugins Path",
    "type": "pathspec"
   },
   "DEFAULT_SU": {
@@ -2028,6 +2274,7 @@
    }
   },
   "DEFAULT_SYSLOG_FACILITY": {
+   "name": "syslog facility",
    "default": "LOG_USER",
    "description": "Syslog facility to use when Ansible logs to the remote target.",
    "env": [
@@ -2040,10 +2287,10 @@
      "key": "syslog_facility",
      "section": "defaults"
     }
-   ],
-   "name": "syslog facility"
+   ]
   },
   "DEFAULT_TERMINAL_PLUGIN_PATH": {
+   "name": "Terminal Plugins Path",
    "default": "{{ ANSIBLE_HOME ~ \"/plugins/terminal:/usr/share/ansible/plugins/terminal\" }}",
    "description": "Colon-separated paths in which Ansible will search for Terminal Plugins.",
    "env": [
@@ -2057,12 +2304,12 @@
      "section": "defaults"
     }
    ],
-   "name": "Terminal Plugins Path",
    "type": "pathspec"
   },
   "DEFAULT_TEST_PLUGIN_PATH": {
-   "default": "{{ ANSIBLE_HOME ~ \"/plugins/test:/usr/share/ansible/plugins/test\" }}",
+   "name": "Jinja2 Test Plugins Path",
    "description": "Colon-separated paths in which Ansible will search for Jinja2 Test Plugins.",
+   "default": "{{ ANSIBLE_HOME ~ \"/plugins/test:/usr/share/ansible/plugins/test\" }}",
    "env": [
     {
      "name": "ANSIBLE_TEST_PLUGINS"
@@ -2074,10 +2321,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Jinja2 Test Plugins Path",
    "type": "pathspec"
   },
   "DEFAULT_TIMEOUT": {
+   "name": "Connection timeout",
    "default": 10,
    "description": "This is the default timeout for connection plugins to use.",
    "env": [
@@ -2091,10 +2338,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Connection timeout",
    "type": "integer"
   },
   "DEFAULT_TRANSPORT": {
+   "name": "Connection plugin",
    "default": "ssh",
    "description": [
     "Can be any connection plugin available to your ansible installation."
@@ -2109,16 +2356,12 @@
      "key": "transport",
      "section": "defaults"
     }
-   ],
-   "name": "Connection plugin"
+   ]
   },
   "DEFAULT_UNDEFINED_VAR_BEHAVIOR": {
+   "name": "Jinja2 fail on undefined",
    "default": true,
-   "deprecated": {
-    "alternatives": "There is no alternative at the moment. A different mechanism would have to be implemented in the current code base.",
-    "version": "2.23",
-    "why": "This option is no longer used in the Ansible Core code base."
-   },
+   "version_added": "1.3",
    "description": [
     "When True, this causes ansible templating to fail steps that reference variable names that are likely typoed.",
     "Otherwise, any '{{ template_expression }}' that contains undefined variables will be rendered in a template or ansible action line exactly as written."
@@ -2134,11 +2377,15 @@
      "section": "defaults"
     }
    ],
-   "name": "Jinja2 fail on undefined",
    "type": "boolean",
-   "version_added": "1.3"
+   "deprecated": {
+    "why": "This option is no longer used in the Ansible Core code base.",
+    "version": "2.23",
+    "alternatives": "There is no alternative at the moment. A different mechanism would have to be implemented in the current code base."
+   }
   },
   "DEFAULT_VARS_PLUGIN_PATH": {
+   "name": "Vars Plugins Path",
    "default": "{{ ANSIBLE_HOME ~ \"/plugins/vars:/usr/share/ansible/plugins/vars\" }}",
    "description": "Colon-separated paths in which Ansible will search for Vars Plugins.",
    "env": [
@@ -2152,67 +2399,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Vars Plugins Path",
    "type": "pathspec"
   },
-  "DEFAULT_VAULT_ENCRYPT_IDENTITY": {
-   "description": "The vault_id to use for encrypting by default. If multiple vault_ids are provided, this specifies which to use for encryption. The ``--encrypt-vault-id`` CLI option overrides the configured value.",
-   "env": [
-    {
-     "name": "ANSIBLE_VAULT_ENCRYPT_IDENTITY"
-    }
-   ],
-   "ini": [
-    {
-     "key": "vault_encrypt_identity",
-     "section": "defaults"
-    }
-   ],
-   "name": "Vault id to use for encryption",
-   "yaml": {
-    "key": "defaults.vault_encrypt_identity"
-   }
-  },
-  "DEFAULT_VAULT_IDENTITY": {
-   "default": "default",
-   "description": "The label to use for the default vault id label in cases where a vault id label is not provided.",
-   "env": [
-    {
-     "name": "ANSIBLE_VAULT_IDENTITY"
-    }
-   ],
-   "ini": [
-    {
-     "key": "vault_identity",
-     "section": "defaults"
-    }
-   ],
-   "name": "Vault id label",
-   "yaml": {
-    "key": "defaults.vault_identity"
-   }
-  },
-  "DEFAULT_VAULT_IDENTITY_LIST": {
-   "default": [],
-   "description": "A list of vault-ids to use by default. Equivalent to multiple ``--vault-id`` args. Vault-ids are tried in order.",
-   "env": [
-    {
-     "name": "ANSIBLE_VAULT_IDENTITY_LIST"
-    }
-   ],
-   "ini": [
-    {
-     "key": "vault_identity_list",
-     "section": "defaults"
-    }
-   ],
-   "name": "Default vault ids",
-   "type": "list",
-   "yaml": {
-    "key": "defaults.vault_identity_list"
-   }
-  },
   "DEFAULT_VAULT_ID_MATCH": {
+   "name": "Force vault id match",
    "default": false,
    "description": "If true, decrypting vaults with a vault id will only try the password from the matching vault-id.",
    "env": [
@@ -2226,12 +2416,86 @@
      "section": "defaults"
     }
    ],
-   "name": "Force vault id match",
    "yaml": {
     "key": "defaults.vault_id_match"
    }
   },
+  "DEFAULT_VAULT_IDENTITY": {
+   "name": "Vault id label",
+   "default": "default",
+   "description": "The label to use for the default vault id label in cases where a vault id label is not provided.",
+   "env": [
+    {
+     "name": "ANSIBLE_VAULT_IDENTITY"
+    }
+   ],
+   "ini": [
+    {
+     "key": "vault_identity",
+     "section": "defaults"
+    }
+   ],
+   "yaml": {
+    "key": "defaults.vault_identity"
+   }
+  },
+  "VAULT_ENCRYPT_SALT": {
+   "name": "Vault salt to use for encryption",
+   "default": null,
+   "description": "The salt to use for the vault encryption. If it is not provided, a random salt will be used.",
+   "env": [
+    {
+     "name": "ANSIBLE_VAULT_ENCRYPT_SALT"
+    }
+   ],
+   "ini": [
+    {
+     "key": "vault_encrypt_salt",
+     "section": "defaults"
+    }
+   ],
+   "version_added": "2.15"
+  },
+  "DEFAULT_VAULT_ENCRYPT_IDENTITY": {
+   "name": "Vault id to use for encryption",
+   "description": "The vault_id to use for encrypting by default. If multiple vault_ids are provided, this specifies which to use for encryption. The ``--encrypt-vault-id`` CLI option overrides the configured value.",
+   "env": [
+    {
+     "name": "ANSIBLE_VAULT_ENCRYPT_IDENTITY"
+    }
+   ],
+   "ini": [
+    {
+     "key": "vault_encrypt_identity",
+     "section": "defaults"
+    }
+   ],
+   "yaml": {
+    "key": "defaults.vault_encrypt_identity"
+   }
+  },
+  "DEFAULT_VAULT_IDENTITY_LIST": {
+   "name": "Default vault ids",
+   "default": [],
+   "description": "A list of vault-ids to use by default. Equivalent to multiple ``--vault-id`` args. Vault-ids are tried in order.",
+   "env": [
+    {
+     "name": "ANSIBLE_VAULT_IDENTITY_LIST"
+    }
+   ],
+   "ini": [
+    {
+     "key": "vault_identity_list",
+     "section": "defaults"
+    }
+   ],
+   "type": "list",
+   "yaml": {
+    "key": "defaults.vault_identity_list"
+   }
+  },
   "DEFAULT_VAULT_PASSWORD_FILE": {
+   "name": "Vault password file",
    "default": null,
    "description": [
     "The vault password file to use. Equivalent to ``--vault-password-file`` or ``--vault-id``.",
@@ -2248,13 +2512,13 @@
      "section": "defaults"
     }
    ],
-   "name": "Vault password file",
    "type": "path",
    "yaml": {
     "key": "defaults.vault_password_file"
    }
   },
   "DEFAULT_VERBOSITY": {
+   "name": "Verbosity",
    "default": 0,
    "description": "Sets the default verbosity, equivalent to the number of ``-v`` passed in the command line.",
    "env": [
@@ -2268,10 +2532,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Verbosity",
    "type": "integer"
   },
   "DEPRECATION_WARNINGS": {
+   "name": "Deprecation messages",
    "default": true,
    "description": "Toggle to control the showing of deprecation warnings",
    "env": [
@@ -2285,7 +2549,6 @@
      "section": "defaults"
     }
    ],
-   "name": "Deprecation messages",
    "type": "boolean",
    "vars": [
     {
@@ -2295,6 +2558,7 @@
    ]
   },
   "DEVEL_WARNING": {
+   "name": "Running devel warning",
    "default": true,
    "description": "Toggle to control showing warnings related to running devel.",
    "env": [
@@ -2308,10 +2572,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Running devel warning",
    "type": "boolean"
   },
   "DIFF_ALWAYS": {
+   "name": "Show differences",
    "default": false,
    "description": "Configuration toggle to tell modules to show differences when in 'changed' status, equivalent to ``--diff``.",
    "env": [
@@ -2325,10 +2589,10 @@
      "section": "diff"
     }
    ],
-   "name": "Show differences",
    "type": "bool"
   },
   "DIFF_CONTEXT": {
+   "name": "Difference context",
    "default": 3,
    "description": "Number of lines of context to show when displaying the differences between files.",
    "env": [
@@ -2342,10 +2606,10 @@
      "section": "diff"
     }
    ],
-   "name": "Difference context",
    "type": "integer"
   },
   "DISPLAY_ARGS_TO_STDOUT": {
+   "name": "Show task arguments",
    "default": false,
    "description": [
     "Normally ``ansible-playbook`` will print a header for each task that is run. These headers will contain the name: field from the task if you specified one. If you didn't then ``ansible-playbook`` uses the task's action to help you tell which task is presently running. Sometimes you run many of the same action and so you want more information about the task to differentiate it from others of the same action. If you set this variable to True in the config then ``ansible-playbook`` will also include the task's arguments in the header.",
@@ -2363,11 +2627,11 @@
      "section": "defaults"
     }
    ],
-   "name": "Show task arguments",
    "type": "boolean",
    "version_added": "2.1"
   },
   "DISPLAY_SKIPPED_HOSTS": {
+   "name": "Show skipped results",
    "default": true,
    "description": "Toggle to control displaying skipped task/host entries in a task in the default callback.",
    "env": [
@@ -2381,18 +2645,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Show skipped results",
    "type": "boolean"
   },
   "DISPLAY_TRACEBACK": {
-   "choices": [
-    "error",
-    "warning",
-    "deprecated",
-    "deprecated_value",
-    "always",
-    "never"
-   ],
+   "name": "Control traceback display",
    "default": [
     "never"
    ],
@@ -2408,11 +2664,19 @@
      "section": "defaults"
     }
    ],
-   "name": "Control traceback display",
    "type": "list",
+   "choices": [
+    "error",
+    "warning",
+    "deprecated",
+    "deprecated_value",
+    "always",
+    "never"
+   ],
    "version_added": "2.19"
   },
   "DOCSITE_ROOT_URL": {
+   "name": "Root docsite URL",
    "default": "https://docs.ansible.com/ansible-core/",
    "description": "Root docsite URL used to generate docs URLs in warning/error text; must be an absolute URL with a valid scheme and trailing slash.",
    "ini": [
@@ -2421,32 +2685,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Root docsite URL",
    "version_added": "2.8"
   },
-  "DOC_FRAGMENT_PLUGIN_PATH": {
-   "default": "{{ ANSIBLE_HOME ~ \"/plugins/doc_fragments:/usr/share/ansible/plugins/doc_fragments\" }}",
-   "description": "Colon-separated paths in which Ansible will search for Documentation Fragments Plugins.",
-   "env": [
-    {
-     "name": "ANSIBLE_DOC_FRAGMENT_PLUGINS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "doc_fragment_plugins",
-     "section": "defaults"
-    }
-   ],
-   "name": "documentation fragment plugins path",
-   "type": "pathspec"
-  },
   "DUPLICATE_YAML_DICT_KEY": {
-   "choices": {
-    "error": "issue a 'fatal' error and stop the play",
-    "ignore": "just continue silently",
-    "warn": "issue a warning but continue"
-   },
+   "name": "Controls ansible behaviour when finding duplicate keys in YAML.",
    "default": "warn",
    "description": [
     "By default, Ansible will issue a warning when a duplicate dict key is encountered in YAML.",
@@ -2463,56 +2705,16 @@
      "section": "defaults"
     }
    ],
-   "name": "Controls ansible behaviour when finding duplicate keys in YAML.",
    "type": "string",
+   "choices": {
+    "error": "issue a 'fatal' error and stop the play",
+    "warn": "issue a warning but continue",
+    "ignore": "just continue silently"
+   },
    "version_added": "2.9"
   },
-  "EDITOR": {
-   "default": "vi",
-   "description": [
-    "for the cases in which Ansible needs to return a file within an editor, this chooses the application to use."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_EDITOR",
-     "version_added": "2.15"
-    },
-    {
-     "name": "EDITOR"
-    }
-   ],
-   "ini": [
-    {
-     "key": "editor",
-     "section": "defaults",
-     "version_added": "2.15"
-    }
-   ],
-   "name": "editor application to use"
-  },
-  "ENABLE_TASK_DEBUGGER": {
-   "default": false,
-   "description": [
-    "Whether or not to enable the task debugger, this previously was done as a strategy plugin.",
-    "Now all strategy plugins can inherit this behavior. The debugger defaults to activating when",
-    "a task is failed on unreachable. Use the debugger keyword for more flexibility."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_ENABLE_TASK_DEBUGGER"
-    }
-   ],
-   "ini": [
-    {
-     "key": "enable_task_debugger",
-     "section": "defaults"
-    }
-   ],
-   "name": "Whether to enable the task debugger",
-   "type": "boolean",
-   "version_added": "2.5"
-  },
   "ERROR_ON_MISSING_HANDLER": {
+   "name": "Missing handler error",
    "default": true,
    "description": "Toggle to allow missing handlers to become a warning instead of an error when notifying.",
    "env": [
@@ -2526,10 +2728,41 @@
      "section": "defaults"
     }
    ],
-   "name": "Missing handler error",
    "type": "boolean"
   },
+  "CONNECTION_FACTS_MODULES": {
+   "name": "Map of connections to fact modules",
+   "default": {
+    "asa": "ansible.legacy.asa_facts",
+    "cisco.asa.asa": "cisco.asa.asa_facts",
+    "eos": "ansible.legacy.eos_facts",
+    "arista.eos.eos": "arista.eos.eos_facts",
+    "frr": "ansible.legacy.frr_facts",
+    "frr.frr.frr": "frr.frr.frr_facts",
+    "ios": "ansible.legacy.ios_facts",
+    "cisco.ios.ios": "cisco.ios.ios_facts",
+    "iosxr": "ansible.legacy.iosxr_facts",
+    "cisco.iosxr.iosxr": "cisco.iosxr.iosxr_facts",
+    "junos": "ansible.legacy.junos_facts",
+    "junipernetworks.junos.junos": "junipernetworks.junos.junos_facts",
+    "nxos": "ansible.legacy.nxos_facts",
+    "cisco.nxos.nxos": "cisco.nxos.nxos_facts",
+    "vyos": "ansible.legacy.vyos_facts",
+    "vyos.vyos.vyos": "vyos.vyos.vyos_facts",
+    "exos": "ansible.legacy.exos_facts",
+    "extreme.exos.exos": "extreme.exos.exos_facts",
+    "slxos": "ansible.legacy.slxos_facts",
+    "extreme.slxos.slxos": "extreme.slxos.slxos_facts",
+    "voss": "ansible.legacy.voss_facts",
+    "extreme.voss.voss": "extreme.voss.voss_facts",
+    "ironware": "ansible.legacy.ironware_facts",
+    "community.network.ironware": "community.network.ironware_facts"
+   },
+   "description": "Which modules to run during a play's fact gathering stage based on connection",
+   "type": "dict"
+  },
   "FACTS_MODULES": {
+   "name": "Gather Facts Modules",
    "default": [
     "smart"
    ],
@@ -2549,7 +2782,6 @@
      "section": "defaults"
     }
    ],
-   "name": "Gather Facts Modules",
    "type": "list",
    "vars": [
     {
@@ -2557,167 +2789,8 @@
     }
    ]
   },
-  "GALAXY_CACHE_DIR": {
-   "default": "{{ ANSIBLE_HOME ~ \"/galaxy_cache\" }}",
-   "description": [
-    "The directory that stores cached responses from a Galaxy server.",
-    "This is only used by the ``ansible-galaxy collection install`` and ``download`` commands.",
-    "Cache files inside this dir will be ignored if they are world writable."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_CACHE_DIR"
-    }
-   ],
-   "ini": [
-    {
-     "key": "cache_dir",
-     "section": "galaxy"
-    }
-   ],
-   "type": "path",
-   "version_added": "2.11"
-  },
-  "GALAXY_COLLECTIONS_PATH_WARNING": {
-   "default": true,
-   "description": "whether ``ansible-galaxy collection install`` should warn about ``--collections-path`` missing from configured :ref:`collections_paths`.",
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_COLLECTIONS_PATH_WARNING"
-    }
-   ],
-   "ini": [
-    {
-     "key": "collections_path_warning",
-     "section": "galaxy"
-    }
-   ],
-   "name": "ansible-galaxy collection install collections path warnings",
-   "type": "bool",
-   "version_added": "2.16"
-  },
-  "GALAXY_COLLECTION_IMPORT_POLL_FACTOR": {
-   "default": 1.5,
-   "description": [
-    "The multiplier used to increase the :ref:`galaxy_collection_import_poll_interval` when checking the collection import status."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_COLLECTION_IMPORT_POLL_FACTOR"
-    }
-   ],
-   "type": "float",
-   "version_added": "2.18"
-  },
-  "GALAXY_COLLECTION_IMPORT_POLL_INTERVAL": {
-   "default": 2.0,
-   "description": [
-    "The initial interval in seconds for polling the import status of a collection.",
-    "This interval increases exponentially based on the :ref:`galaxy_collection_import_poll_factor`, with a maximum delay of 30 seconds."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_COLLECTION_IMPORT_POLL_INTERVAL"
-    }
-   ],
-   "type": "float",
-   "version_added": "2.18"
-  },
-  "GALAXY_COLLECTION_SKELETON": {
-   "description": "Collection skeleton directory to use as a template for the ``init`` action in ``ansible-galaxy collection``, same as ``--collection-skeleton``.",
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_COLLECTION_SKELETON"
-    }
-   ],
-   "ini": [
-    {
-     "key": "collection_skeleton",
-     "section": "galaxy"
-    }
-   ],
-   "name": "Galaxy collection skeleton directory",
-   "type": "path"
-  },
-  "GALAXY_COLLECTION_SKELETON_IGNORE": {
-   "default": [
-    "^.git$",
-    "^.*/.git_keep$"
-   ],
-   "description": "patterns of files to ignore inside a Galaxy collection skeleton directory.",
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_COLLECTION_SKELETON_IGNORE"
-    }
-   ],
-   "ini": [
-    {
-     "key": "collection_skeleton_ignore",
-     "section": "galaxy"
-    }
-   ],
-   "name": "Galaxy collection skeleton ignore",
-   "type": "list"
-  },
-  "GALAXY_DISABLE_GPG_VERIFY": {
-   "default": false,
-   "description": [
-    "Disable GPG signature verification during collection installation."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_DISABLE_GPG_VERIFY"
-    }
-   ],
-   "ini": [
-    {
-     "key": "disable_gpg_verify",
-     "section": "galaxy"
-    }
-   ],
-   "type": "bool",
-   "version_added": "2.13"
-  },
-  "GALAXY_DISPLAY_PROGRESS": {
-   "default": null,
-   "description": [
-    "Some steps in ``ansible-galaxy`` display a progress wheel which can cause issues on certain displays or when outputting the stdout to a file.",
-    "This config option controls whether the display wheel is shown or not.",
-    "The default is to show the display wheel if stdout has a tty."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_DISPLAY_PROGRESS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "display_progress",
-     "section": "galaxy"
-    }
-   ],
-   "type": "bool",
-   "version_added": "2.10"
-  },
-  "GALAXY_GPG_KEYRING": {
-   "description": [
-    "Configure the keyring used for GPG signature verification during collection installation and verification."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_GPG_KEYRING"
-    }
-   ],
-   "ini": [
-    {
-     "key": "gpg_keyring",
-     "section": "galaxy"
-    }
-   ],
-   "type": "path",
-   "version_added": "2.13"
-  },
   "GALAXY_IGNORE_CERTS": {
+   "name": "Galaxy validate certs",
    "description": [
     "If set to yes, ansible-galaxy will not validate TLS certificates. This can be useful for testing against a server with a self-signed certificate."
    ],
@@ -2732,66 +2805,29 @@
      "section": "galaxy"
     }
    ],
-   "name": "Galaxy validate certs",
    "type": "boolean"
   },
-  "GALAXY_IGNORE_INVALID_SIGNATURE_STATUS_CODES": {
-   "choices": [
-    "EXPSIG",
-    "EXPKEYSIG",
-    "REVKEYSIG",
-    "BADSIG",
-    "ERRSIG",
-    "NO_PUBKEY",
-    "MISSING_PASSPHRASE",
-    "BAD_PASSPHRASE",
-    "NODATA",
-    "UNEXPECTED",
-    "ERROR",
-    "FAILURE",
-    "BADARMOR",
-    "KEYEXPIRED",
-    "KEYREVOKED",
-    "NO_SECKEY"
-   ],
+  "GALAXY_SERVER_TIMEOUT": {
+   "name": "Default timeout to use for API calls",
    "description": [
-    "A list of GPG status codes to ignore during GPG signature verification. See L(https://github.com/gpg/gnupg/blob/master/doc/DETAILS#general-status-codes) for status code descriptions.",
-    "If fewer signatures successfully verify the collection than `GALAXY_REQUIRED_VALID_SIGNATURE_COUNT`, signature verification will fail even if all error codes are ignored."
+    "The default timeout for Galaxy API calls. Galaxy servers that don't configure a specific timeout will fall back to this value."
    ],
    "env": [
     {
-     "name": "ANSIBLE_GALAXY_IGNORE_SIGNATURE_STATUS_CODES"
+     "name": "ANSIBLE_GALAXY_SERVER_TIMEOUT"
     }
    ],
+   "default": 60,
    "ini": [
     {
-     "key": "ignore_signature_status_codes",
+     "key": "server_timeout",
      "section": "galaxy"
     }
    ],
-   "type": "list"
-  },
-  "GALAXY_REQUIRED_VALID_SIGNATURE_COUNT": {
-   "default": 1,
-   "description": [
-    "The number of signatures that must be successful during GPG signature verification while installing or verifying collections.",
-    "This should be a positive integer or all to indicate all signatures must successfully validate the collection.",
-    "Prepend + to the value to fail if no valid signatures are found for the collection."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_REQUIRED_VALID_SIGNATURE_COUNT"
-    }
-   ],
-   "ini": [
-    {
-     "key": "required_valid_signature_count",
-     "section": "galaxy"
-    }
-   ],
-   "type": "str"
+   "type": "int"
   },
   "GALAXY_ROLE_SKELETON": {
+   "name": "Galaxy role skeleton directory",
    "description": "Role skeleton directory to use as a template for the ``init`` action in ``ansible-galaxy``/``ansible-galaxy role``, same as ``--role-skeleton``.",
    "env": [
     {
@@ -2804,10 +2840,10 @@
      "section": "galaxy"
     }
    ],
-   "name": "Galaxy role skeleton directory",
    "type": "path"
   },
   "GALAXY_ROLE_SKELETON_IGNORE": {
+   "name": "Galaxy role skeleton ignore",
    "default": [
     "^.git$",
     "^.*/.git_keep$"
@@ -2824,8 +2860,61 @@
      "section": "galaxy"
     }
    ],
-   "name": "Galaxy role skeleton ignore",
    "type": "list"
+  },
+  "GALAXY_COLLECTION_SKELETON": {
+   "name": "Galaxy collection skeleton directory",
+   "description": "Collection skeleton directory to use as a template for the ``init`` action in ``ansible-galaxy collection``, same as ``--collection-skeleton``.",
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_COLLECTION_SKELETON"
+    }
+   ],
+   "ini": [
+    {
+     "key": "collection_skeleton",
+     "section": "galaxy"
+    }
+   ],
+   "type": "path"
+  },
+  "GALAXY_COLLECTION_SKELETON_IGNORE": {
+   "name": "Galaxy collection skeleton ignore",
+   "default": [
+    "^.git$",
+    "^.*/.git_keep$"
+   ],
+   "description": "patterns of files to ignore inside a Galaxy collection skeleton directory.",
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_COLLECTION_SKELETON_IGNORE"
+    }
+   ],
+   "ini": [
+    {
+     "key": "collection_skeleton_ignore",
+     "section": "galaxy"
+    }
+   ],
+   "type": "list"
+  },
+  "GALAXY_COLLECTIONS_PATH_WARNING": {
+   "name": "ansible-galaxy collection install collections path warnings",
+   "description": "whether ``ansible-galaxy collection install`` should warn about ``--collections-path`` missing from configured :ref:`collections_paths`.",
+   "default": true,
+   "type": "bool",
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_COLLECTIONS_PATH_WARNING"
+    }
+   ],
+   "ini": [
+    {
+     "key": "collections_path_warning",
+     "section": "galaxy"
+    }
+   ],
+   "version_added": "2.16"
   },
   "GALAXY_SERVER": {
    "default": "https://galaxy.ansible.com",
@@ -2867,25 +2956,6 @@
    "type": "list",
    "version_added": "2.9"
   },
-  "GALAXY_SERVER_TIMEOUT": {
-   "default": 60,
-   "description": [
-    "The default timeout for Galaxy API calls. Galaxy servers that don't configure a specific timeout will fall back to this value."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_GALAXY_SERVER_TIMEOUT"
-    }
-   ],
-   "ini": [
-    {
-     "key": "server_timeout",
-     "section": "galaxy"
-    }
-   ],
-   "name": "Default timeout to use for API calls",
-   "type": "int"
-  },
   "GALAXY_TOKEN_PATH": {
    "default": "{{ ANSIBLE_HOME ~ \"/galaxy_token\" }}",
    "description": "Local path to galaxy access token file",
@@ -2903,7 +2973,170 @@
    "type": "path",
    "version_added": "2.9"
   },
+  "GALAXY_DISPLAY_PROGRESS": {
+   "default": null,
+   "description": [
+    "Some steps in ``ansible-galaxy`` display a progress wheel which can cause issues on certain displays or when outputting the stdout to a file.",
+    "This config option controls whether the display wheel is shown or not.",
+    "The default is to show the display wheel if stdout has a tty."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_DISPLAY_PROGRESS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "display_progress",
+     "section": "galaxy"
+    }
+   ],
+   "type": "bool",
+   "version_added": "2.10"
+  },
+  "GALAXY_CACHE_DIR": {
+   "default": "{{ ANSIBLE_HOME ~ \"/galaxy_cache\" }}",
+   "description": [
+    "The directory that stores cached responses from a Galaxy server.",
+    "This is only used by the ``ansible-galaxy collection install`` and ``download`` commands.",
+    "Cache files inside this dir will be ignored if they are world writable."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_CACHE_DIR"
+    }
+   ],
+   "ini": [
+    {
+     "section": "galaxy",
+     "key": "cache_dir"
+    }
+   ],
+   "type": "path",
+   "version_added": "2.11"
+  },
+  "GALAXY_DISABLE_GPG_VERIFY": {
+   "default": false,
+   "type": "bool",
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_DISABLE_GPG_VERIFY"
+    }
+   ],
+   "ini": [
+    {
+     "section": "galaxy",
+     "key": "disable_gpg_verify"
+    }
+   ],
+   "description": [
+    "Disable GPG signature verification during collection installation."
+   ],
+   "version_added": "2.13"
+  },
+  "GALAXY_GPG_KEYRING": {
+   "type": "path",
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_GPG_KEYRING"
+    }
+   ],
+   "ini": [
+    {
+     "section": "galaxy",
+     "key": "gpg_keyring"
+    }
+   ],
+   "description": [
+    "Configure the keyring used for GPG signature verification during collection installation and verification."
+   ],
+   "version_added": "2.13"
+  },
+  "GALAXY_IGNORE_INVALID_SIGNATURE_STATUS_CODES": {
+   "type": "list",
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_IGNORE_SIGNATURE_STATUS_CODES"
+    }
+   ],
+   "ini": [
+    {
+     "section": "galaxy",
+     "key": "ignore_signature_status_codes"
+    }
+   ],
+   "description": [
+    "A list of GPG status codes to ignore during GPG signature verification. See L(https://github.com/gpg/gnupg/blob/master/doc/DETAILS#general-status-codes) for status code descriptions.",
+    "If fewer signatures successfully verify the collection than `GALAXY_REQUIRED_VALID_SIGNATURE_COUNT`, signature verification will fail even if all error codes are ignored."
+   ],
+   "choices": [
+    "EXPSIG",
+    "EXPKEYSIG",
+    "REVKEYSIG",
+    "BADSIG",
+    "ERRSIG",
+    "NO_PUBKEY",
+    "MISSING_PASSPHRASE",
+    "BAD_PASSPHRASE",
+    "NODATA",
+    "UNEXPECTED",
+    "ERROR",
+    "FAILURE",
+    "BADARMOR",
+    "KEYEXPIRED",
+    "KEYREVOKED",
+    "NO_SECKEY"
+   ]
+  },
+  "GALAXY_REQUIRED_VALID_SIGNATURE_COUNT": {
+   "type": "str",
+   "default": 1,
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_REQUIRED_VALID_SIGNATURE_COUNT"
+    }
+   ],
+   "ini": [
+    {
+     "section": "galaxy",
+     "key": "required_valid_signature_count"
+    }
+   ],
+   "description": [
+    "The number of signatures that must be successful during GPG signature verification while installing or verifying collections.",
+    "This should be a positive integer or all to indicate all signatures must successfully validate the collection.",
+    "Prepend + to the value to fail if no valid signatures are found for the collection."
+   ]
+  },
+  "GALAXY_COLLECTION_IMPORT_POLL_INTERVAL": {
+   "description": [
+    "The initial interval in seconds for polling the import status of a collection.",
+    "This interval increases exponentially based on the :ref:`galaxy_collection_import_poll_factor`, with a maximum delay of 30 seconds."
+   ],
+   "type": "float",
+   "default": 2.0,
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_COLLECTION_IMPORT_POLL_INTERVAL"
+    }
+   ],
+   "version_added": "2.18"
+  },
+  "GALAXY_COLLECTION_IMPORT_POLL_FACTOR": {
+   "description": [
+    "The multiplier used to increase the :ref:`galaxy_collection_import_poll_interval` when checking the collection import status."
+   ],
+   "type": "float",
+   "default": 1.5,
+   "env": [
+    {
+     "name": "ANSIBLE_GALAXY_COLLECTION_IMPORT_POLL_FACTOR"
+    }
+   ],
+   "version_added": "2.18"
+  },
   "HOST_KEY_CHECKING": {
+   "name": "Toggle host/key check",
    "default": true,
    "description": [
     "Set this to \"False\" if you want to avoid host key checking by the underlying connection plugin Ansible uses to connect to the host.",
@@ -2920,15 +3153,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Toggle host/key check",
    "type": "boolean"
   },
   "HOST_PATTERN_MISMATCH": {
-   "choices": {
-    "error": "issue a 'fatal' error and stop the play",
-    "ignore": "just continue silently",
-    "warning": "issue a warning but continue"
-   },
+   "name": "Control host pattern mismatch behaviour",
    "default": "warning",
    "description": "This setting changes the behaviour of mismatched host patterns, it allows you to force a fatal error, a warning or just ignore it.",
    "env": [
@@ -2942,34 +3170,20 @@
      "section": "inventory"
     }
    ],
-   "name": "Control host pattern mismatch behaviour",
+   "choices": {
+    "error": "issue a 'fatal' error and stop the play",
+    "warning": "issue a warning but continue",
+    "ignore": "just continue silently"
+   },
    "version_added": "2.8"
   },
-  "INJECT_FACTS_AS_VARS": {
-   "default": true,
-   "description": [
-    "Facts are available inside the `ansible_facts` variable, this setting also pushes them as their own vars in the main namespace.",
-    "Unlike inside the `ansible_facts` dictionary where the prefix `ansible_` is removed from fact names, these will have the exact names that are returned by the module."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_INJECT_FACT_VARS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "inject_facts_as_vars",
-     "section": "defaults"
-    }
-   ],
-   "type": "boolean",
-   "version_added": "2.5"
-  },
   "INJECT_INVOCATION": {
-   "default": false,
+   "name": "Control task result injection of ``invocation``",
    "description": [
     "When enabled, an ``invocation`` key will be added to the task result with the module/action arguments used. Most callback plugins mask the ``invocation`` key from task result display by default."
    ],
+   "type": "boolean",
+   "default": false,
    "env": [
     {
      "name": "ANSIBLE_INJECT_INVOCATION"
@@ -2981,8 +3195,6 @@
      "section": "defaults"
     }
    ],
-   "name": "Control task result injection of ``invocation``",
-   "type": "boolean",
    "vars": [
     {
      "name": "ansible_inject_invocation"
@@ -2991,10 +3203,8 @@
    "version_added": "2.21"
   },
   "INTERPRETER_PYTHON": {
+   "name": "Python interpreter path (or automatic discovery behavior) used for module execution",
    "default": "auto",
-   "description": [
-    "Path to the Python interpreter to be used for module execution on remote targets, or an automatic discovery mode. Supported discovery modes are ``auto`` (the default), and ``auto_silent``. All discovery modes match against an ordered list of well-known Python interpreter locations. The fallback behavior will issue a warning that the interpreter should be set explicitly (since interpreters installed later may change which one is used). This warning behavior can be disabled by setting ``auto_silent``. The ``auto_legacy*`` modes are removed. They exist for backward-compatibility with older Ansible releases that always defaulted to ``/usr/bin/python3``, which will use that interpreter if present."
-   ],
    "env": [
     {
      "name": "ANSIBLE_PYTHON_INTERPRETER"
@@ -3006,15 +3216,18 @@
      "section": "defaults"
     }
    ],
-   "name": "Python interpreter path (or automatic discovery behavior) used for module execution",
    "vars": [
     {
      "name": "ansible_python_interpreter"
     }
    ],
-   "version_added": "2.8"
+   "version_added": "2.8",
+   "description": [
+    "Path to the Python interpreter to be used for module execution on remote targets, or an automatic discovery mode. Supported discovery modes are ``auto`` (the default), and ``auto_silent``. All discovery modes match against an ordered list of well-known Python interpreter locations. The fallback behavior will issue a warning that the interpreter should be set explicitly (since interpreters installed later may change which one is used). This warning behavior can be disabled by setting ``auto_silent``. The ``auto_legacy*`` modes are removed. They exist for backward-compatibility with older Ansible releases that always defaulted to ``/usr/bin/python3``, which will use that interpreter if present."
+   ]
   },
   "INTERPRETER_PYTHON_FALLBACK": {
+   "name": "Ordered list of Python interpreters to check for in discovery",
    "default": [
     "python3.15",
     "python3.14",
@@ -3026,18 +3239,45 @@
     "/usr/bin/python3",
     "python3"
    ],
-   "name": "Ordered list of Python interpreters to check for in discovery",
-   "type": "list",
    "vars": [
     {
      "name": "ansible_interpreter_python_fallback"
     }
    ],
+   "type": "list",
+   "version_added": "2.8"
+  },
+  "TRANSFORM_INVALID_GROUP_CHARS": {
+   "name": "Transform invalid characters in group names",
+   "default": "never",
+   "description": [
+    "Make ansible transform invalid characters in group names supplied by inventory sources."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_TRANSFORM_INVALID_GROUP_CHARS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "force_valid_group_names",
+     "section": "defaults"
+    }
+   ],
+   "type": "string",
+   "choices": {
+    "always": "it will replace any invalid characters with '_' (underscore) and warn the user",
+    "never": "it will allow for the group name but warn about the issue",
+    "ignore": "it does the same as 'never', without issuing a warning",
+    "silently": "it does the same as 'always', without issuing a warning"
+   },
    "version_added": "2.8"
   },
   "INVALID_TASK_ATTRIBUTE_FAILED": {
+   "name": "Controls whether invalid attributes for a task result in errors instead of warnings",
    "default": true,
    "description": "If 'false', invalid attributes for a task will result in warnings instead of errors.",
+   "type": "boolean",
    "env": [
     {
      "name": "ANSIBLE_INVALID_TASK_ATTRIBUTE_FAILED"
@@ -3049,13 +3289,13 @@
      "section": "defaults"
     }
    ],
-   "name": "Controls whether invalid attributes for a task result in errors instead of warnings",
-   "type": "boolean",
    "version_added": "2.7"
   },
   "INVENTORY_ANY_UNPARSED_IS_FAILED": {
+   "name": "Controls whether any unparsable inventory source is a fatal error",
    "default": false,
    "description": "If 'true', it is a fatal error when any given inventory source cannot be successfully parsed by any available inventory plugin; otherwise, this situation only attracts a warning.\n",
+   "type": "boolean",
    "env": [
     {
      "name": "ANSIBLE_INVENTORY_ANY_UNPARSED_IS_FAILED"
@@ -3067,11 +3307,10 @@
      "section": "inventory"
     }
    ],
-   "name": "Controls whether any unparsable inventory source is a fatal error",
-   "type": "boolean",
    "version_added": "2.7"
   },
   "INVENTORY_ENABLED": {
+   "name": "Active Inventory plugins",
    "default": [
     "host_list",
     "script",
@@ -3092,10 +3331,10 @@
      "section": "inventory"
     }
    ],
-   "name": "Active Inventory plugins",
    "type": "list"
   },
   "INVENTORY_EXPORT": {
+   "name": "Set ansible-inventory into export mode",
    "default": false,
    "description": "Controls if ansible-inventory will accurately reflect Ansible's view into inventory or its optimized for exporting.",
    "env": [
@@ -3109,10 +3348,10 @@
      "section": "inventory"
     }
    ],
-   "name": "Set ansible-inventory into export mode",
    "type": "bool"
   },
   "INVENTORY_IGNORE_EXTS": {
+   "name": "Inventory ignore extensions",
    "default": "{{ REJECT_EXTS + ['.orig', '.cfg', '.retry'] }}",
    "description": "List of extensions to ignore when using a directory as an inventory source.",
    "env": [
@@ -3130,10 +3369,10 @@
      "section": "inventory"
     }
    ],
-   "name": "Inventory ignore extensions",
    "type": "list"
   },
   "INVENTORY_IGNORE_PATTERNS": {
+   "name": "Inventory ignore patterns",
    "default": [],
    "description": "List of patterns to ignore when using a directory as an inventory source.",
    "env": [
@@ -3151,10 +3390,10 @@
      "section": "inventory"
     }
    ],
-   "name": "Inventory ignore patterns",
    "type": "list"
   },
   "INVENTORY_UNPARSED_IS_FAILED": {
+   "name": "Unparsed Inventory failure",
    "default": false,
    "description": "If 'true' it is a fatal error if every single potential inventory source fails to parse, otherwise, this situation will only attract a warning.\n",
    "env": [
@@ -3168,71 +3407,10 @@
      "section": "inventory"
     }
    ],
-   "name": "Unparsed Inventory failure",
    "type": "bool"
   },
-  "INVENTORY_UNPARSED_WARNING": {
-   "default": true,
-   "description": [
-    "By default, Ansible will issue a warning when no inventory was loaded and notes that it will use an implicit localhost-only inventory.",
-    "These warnings can be silenced by adjusting this setting to False."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_INVENTORY_UNPARSED_WARNING"
-    }
-   ],
-   "ini": [
-    {
-     "key": "inventory_unparsed_warning",
-     "section": "inventory"
-    }
-   ],
-   "name": "Warning when no inventory files can be parsed, resulting in an implicit inventory with only localhost",
-   "type": "boolean",
-   "version_added": "2.14"
-  },
-  "LOCALHOST_WARNING": {
-   "default": true,
-   "description": [
-    "By default, Ansible will issue a warning when there are no hosts in the inventory.",
-    "These warnings can be silenced by adjusting this setting to False."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_LOCALHOST_WARNING"
-    }
-   ],
-   "ini": [
-    {
-     "key": "localhost_warning",
-     "section": "defaults"
-    }
-   ],
-   "name": "Warning when using implicit inventory with only localhost",
-   "type": "boolean",
-   "version_added": "2.6"
-  },
-  "LOG_VERBOSITY": {
-   "description": [
-    "This will set log verbosity if higher than the normal display verbosity, otherwise it will match that."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_LOG_VERBOSITY"
-    }
-   ],
-   "ini": [
-    {
-     "key": "log_verbosity",
-     "section": "defaults"
-    }
-   ],
-   "name": "Default log verbosity",
-   "type": "int",
-   "version_added": "2.17"
-  },
   "MAX_FILE_SIZE_FOR_DIFF": {
+   "name": "Diff maximum file size",
    "default": 104448,
    "description": "Maximum size of files to be considered for diff display.",
    "env": [
@@ -3246,69 +3424,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Diff maximum file size",
    "type": "int"
   },
-  "MODULE_IGNORE_EXTS": {
-   "default": "{{ REJECT_EXTS + ['.yaml', '.yml', '.ini'] }}",
-   "description": [
-    "List of extensions to ignore when looking for modules to load.",
-    "This is for rejecting script and binary module fallback extensions."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_MODULE_IGNORE_EXTS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "module_ignore_exts",
-     "section": "defaults"
-    }
-   ],
-   "name": "Module ignore extensions",
-   "type": "list"
-  },
-  "MODULE_STRICT_UTF8_RESPONSE": {
-   "default": true,
-   "description": [
-    "Enables whether module responses are evaluated for containing non-UTF-8 data.",
-    "Disabling this may result in unexpected behavior.",
-    "Only ansible-core should evaluate this configuration."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_MODULE_STRICT_UTF8_RESPONSE"
-    }
-   ],
-   "ini": [
-    {
-     "key": "module_strict_utf8_response",
-     "section": "defaults"
-    }
-   ],
-   "name": "Module strict UTF-8 response",
-   "type": "bool"
-  },
-  "NETCONF_SSH_CONFIG": {
-   "default": null,
-   "description": "This variable is used to enable bastion/jump host with netconf connection. If set to True the bastion/jump host ssh settings should be present in ~/.ssh/config file, alternatively it can be set to custom ssh configuration file path to read the bastion/jump host settings.",
-   "env": [
-    {
-     "name": "ANSIBLE_NETCONF_SSH_CONFIG"
-    }
-   ],
-   "ini": [
-    {
-     "key": "ssh_config",
-     "section": "netconf_connection"
-    }
-   ],
-   "yaml": {
-    "key": "netconf_connection.ssh_config"
-   }
-  },
   "NETWORK_GROUP_MODULES": {
+   "name": "Network module families",
    "default": [
     "eos",
     "nxos",
@@ -3345,14 +3464,73 @@
      "section": "defaults"
     }
    ],
-   "name": "Network module families",
    "type": "list",
    "yaml": {
     "key": "defaults.network_group_modules"
    }
   },
+  "INJECT_FACTS_AS_VARS": {
+   "default": true,
+   "description": [
+    "Facts are available inside the `ansible_facts` variable, this setting also pushes them as their own vars in the main namespace.",
+    "Unlike inside the `ansible_facts` dictionary where the prefix `ansible_` is removed from fact names, these will have the exact names that are returned by the module."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_INJECT_FACT_VARS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "inject_facts_as_vars",
+     "section": "defaults"
+    }
+   ],
+   "type": "boolean",
+   "version_added": "2.5"
+  },
+  "MODULE_IGNORE_EXTS": {
+   "name": "Module ignore extensions",
+   "default": "{{ REJECT_EXTS + ['.yaml', '.yml', '.ini'] }}",
+   "description": [
+    "List of extensions to ignore when looking for modules to load.",
+    "This is for rejecting script and binary module fallback extensions."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_MODULE_IGNORE_EXTS"
+    }
+   ],
+   "ini": [
+    {
+     "key": "module_ignore_exts",
+     "section": "defaults"
+    }
+   ],
+   "type": "list"
+  },
+  "MODULE_STRICT_UTF8_RESPONSE": {
+   "name": "Module strict UTF-8 response",
+   "description": [
+    "Enables whether module responses are evaluated for containing non-UTF-8 data.",
+    "Disabling this may result in unexpected behavior.",
+    "Only ansible-core should evaluate this configuration."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_MODULE_STRICT_UTF8_RESPONSE"
+    }
+   ],
+   "ini": [
+    {
+     "key": "module_strict_utf8_response",
+     "section": "defaults"
+    }
+   ],
+   "type": "bool",
+   "default": true
+  },
   "OLD_PLUGIN_CACHE_CLEARING": {
-   "default": false,
    "description": "Previously Ansible would only clear some of the plugin loading caches when loading new roles, this led to some behaviors in which a plugin loaded in previous plays would be unexpectedly 'sticky'. This setting allows the user to return to that behavior.",
    "env": [
     {
@@ -3366,12 +3544,21 @@
     }
    ],
    "type": "boolean",
+   "default": false,
    "version_added": "2.8"
   },
   "PAGER": {
+   "name": "pager application to use",
    "default": "less",
    "description": [
     "for the cases in which Ansible needs to return output in a pageable fashion, this chooses the application to use."
+   ],
+   "ini": [
+    {
+     "section": "defaults",
+     "key": "pager",
+     "version_added": "2.15"
+    }
    ],
    "env": [
     {
@@ -3381,68 +3568,10 @@
     {
      "name": "PAGER"
     }
-   ],
-   "ini": [
-    {
-     "key": "pager",
-     "section": "defaults",
-     "version_added": "2.15"
-    }
-   ],
-   "name": "pager application to use"
-  },
-  "PERSISTENT_COMMAND_TIMEOUT": {
-   "default": 30,
-   "description": "This controls the amount of time to wait for a response from a remote device before timing out a persistent connection.",
-   "env": [
-    {
-     "name": "ANSIBLE_PERSISTENT_COMMAND_TIMEOUT"
-    }
-   ],
-   "ini": [
-    {
-     "key": "command_timeout",
-     "section": "persistent_connection"
-    }
-   ],
-   "name": "Persistence command timeout",
-   "type": "int"
-  },
-  "PERSISTENT_CONNECT_RETRY_TIMEOUT": {
-   "default": 15,
-   "description": "This controls the retry timeout for persistent connection to connect to the local domain socket.",
-   "env": [
-    {
-     "name": "ANSIBLE_PERSISTENT_CONNECT_RETRY_TIMEOUT"
-    }
-   ],
-   "ini": [
-    {
-     "key": "connect_retry_timeout",
-     "section": "persistent_connection"
-    }
-   ],
-   "name": "Persistence connection retry timeout",
-   "type": "integer"
-  },
-  "PERSISTENT_CONNECT_TIMEOUT": {
-   "default": 30,
-   "description": "This controls how long the persistent connection will remain idle before it is destroyed.",
-   "env": [
-    {
-     "name": "ANSIBLE_PERSISTENT_CONNECT_TIMEOUT"
-    }
-   ],
-   "ini": [
-    {
-     "key": "connect_timeout",
-     "section": "persistent_connection"
-    }
-   ],
-   "name": "Persistence timeout",
-   "type": "integer"
+   ]
   },
   "PERSISTENT_CONTROL_PATH_DIR": {
+   "name": "Persistence socket path",
    "default": "{{ ANSIBLE_HOME ~ \"/pc\" }}",
    "description": "Path to the socket to be used by the connection persistence system.",
    "env": [
@@ -3456,10 +3585,62 @@
      "section": "persistent_connection"
     }
    ],
-   "name": "Persistence socket path",
    "type": "path"
   },
+  "PERSISTENT_CONNECT_TIMEOUT": {
+   "name": "Persistence timeout",
+   "default": 30,
+   "description": "This controls how long the persistent connection will remain idle before it is destroyed.",
+   "env": [
+    {
+     "name": "ANSIBLE_PERSISTENT_CONNECT_TIMEOUT"
+    }
+   ],
+   "ini": [
+    {
+     "key": "connect_timeout",
+     "section": "persistent_connection"
+    }
+   ],
+   "type": "integer"
+  },
+  "PERSISTENT_CONNECT_RETRY_TIMEOUT": {
+   "name": "Persistence connection retry timeout",
+   "default": 15,
+   "description": "This controls the retry timeout for persistent connection to connect to the local domain socket.",
+   "env": [
+    {
+     "name": "ANSIBLE_PERSISTENT_CONNECT_RETRY_TIMEOUT"
+    }
+   ],
+   "ini": [
+    {
+     "key": "connect_retry_timeout",
+     "section": "persistent_connection"
+    }
+   ],
+   "type": "integer"
+  },
+  "PERSISTENT_COMMAND_TIMEOUT": {
+   "name": "Persistence command timeout",
+   "default": 30,
+   "description": "This controls the amount of time to wait for a response from a remote device before timing out a persistent connection.",
+   "env": [
+    {
+     "name": "ANSIBLE_PERSISTENT_COMMAND_TIMEOUT"
+    }
+   ],
+   "ini": [
+    {
+     "key": "command_timeout",
+     "section": "persistent_connection"
+    }
+   ],
+   "type": "int"
+  },
   "PLAYBOOK_DIR": {
+   "name": "playbook dir override for non-playbook CLIs (ala --playbook-dir)",
+   "version_added": "2.9",
    "description": [
     "A number of non-playbook CLIs have a ``--playbook-dir`` argument; this sets the default value for it."
    ],
@@ -3474,17 +3655,12 @@
      "section": "defaults"
     }
    ],
-   "name": "playbook dir override for non-playbook CLIs (ala --playbook-dir)",
-   "type": "path",
-   "version_added": "2.9"
+   "type": "path"
   },
   "PLAYBOOK_VARS_ROOT": {
-   "choices": {
-    "all": "examines from the first parent to the current playbook.",
-    "bottom": "follows the 2.4.0 behavior of using the current playbook to find the root directory.",
-    "top": "follows the traditional behavior of using the top playbook in the chain to find the root directory."
-   },
+   "name": "playbook vars files root",
    "default": "top",
+   "version_added": "2.4.1",
    "description": [
     "This sets which playbook dirs will be used as a root to process vars plugins, which includes finding host_vars/group_vars."
    ],
@@ -3499,11 +3675,16 @@
      "section": "defaults"
     }
    ],
-   "name": "playbook vars files root",
-   "version_added": "2.4.1"
+   "choices": {
+    "top": "follows the traditional behavior of using the top playbook in the chain to find the root directory.",
+    "bottom": "follows the 2.4.0 behavior of using the current playbook to find the root directory.",
+    "all": "examines from the first parent to the current playbook."
+   }
   },
   "PLUGIN_FILTERS_CFG": {
+   "name": "Config file for limiting valid plugins",
    "default": null,
+   "version_added": "2.5.0",
    "description": [
     "A path to configuration for filtering which plugins installed on the system are allowed to be used.",
     "See :ref:`plugin_filtering_config` for details of the filter file's format.",
@@ -3515,15 +3696,14 @@
      "section": "defaults"
     }
    ],
-   "name": "Config file for limiting valid plugins",
-   "type": "path",
-   "version_added": "2.5.0"
+   "type": "path"
   },
   "PYTHON_MODULE_RLIMIT_NOFILE": {
-   "default": 0,
+   "name": "Adjust maximum file descriptor soft limit during Python module execution",
    "description": [
     "Attempts to set RLIMIT_NOFILE soft limit to the specified value when executing Python modules (can speed up subprocess usage on Python 2.x. See https://bugs.python.org/issue11284). The value will be limited by the existing hard limit. Default value of 0 does not attempt to adjust existing system-defined limits."
    ],
+   "default": 0,
    "env": [
     {
      "name": "ANSIBLE_PYTHON_MODULE_RLIMIT_NOFILE"
@@ -3535,7 +3715,6 @@
      "section": "defaults"
     }
    ],
-   "name": "Adjust maximum file descriptor soft limit during Python module execution",
    "vars": [
     {
      "name": "ansible_python_module_rlimit_nofile"
@@ -3544,6 +3723,7 @@
    "version_added": "2.8"
   },
   "RETRY_FILES_ENABLED": {
+   "name": "Retry files",
    "default": false,
    "description": "This controls whether a failed Ansible playbook should create a .retry file.",
    "env": [
@@ -3557,10 +3737,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Retry files",
    "type": "bool"
   },
   "RETRY_FILES_SAVE_PATH": {
+   "name": "Retry files path",
    "default": null,
    "description": [
     "This sets the path in which Ansible will save .retry files when a playbook fails and retry files are enabled.",
@@ -3577,14 +3757,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Retry files path",
    "type": "path"
   },
   "RUN_VARS_PLUGINS": {
-   "choices": {
-    "demand": "will run vars_plugins relative to inventory sources anytime vars are 'demanded' by tasks.",
-    "start": "will run vars_plugins relative to inventory sources after importing that inventory source."
-   },
+   "name": "When should vars plugins run relative to inventory",
    "default": "demand",
    "description": [
     "This setting can be used to optimize vars_plugin usage depending on the user's inventory size and play selection."
@@ -3600,11 +3776,15 @@
      "section": "defaults"
     }
    ],
-   "name": "When should vars plugins run relative to inventory",
    "type": "str",
+   "choices": {
+    "demand": "will run vars_plugins relative to inventory sources anytime vars are 'demanded' by tasks.",
+    "start": "will run vars_plugins relative to inventory sources after importing that inventory source."
+   },
    "version_added": "2.10"
   },
   "SHOW_CUSTOM_STATS": {
+   "name": "Display custom stats",
    "default": false,
    "description": "This adds the custom stats set via the set_stats plugin to the default output.",
    "env": [
@@ -3618,12 +3798,13 @@
      "section": "defaults"
     }
    ],
-   "name": "Display custom stats",
    "type": "bool"
   },
   "SSH_AGENT": {
-   "default": "none",
+   "name": "Manage an SSH Agent",
    "description": "Manage an SSH Agent via Ansible. A configuration of ``none`` will not interact with an agent, ``auto`` will start and destroy an agent via ``ssh-agent`` binary during the run, and a path to an SSH_AUTH_SOCK will allow interaction with a pre-existing agent.",
+   "default": "none",
+   "type": "string",
    "env": [
     {
      "name": "ANSIBLE_SSH_AGENT"
@@ -3635,13 +3816,13 @@
      "section": "connection"
     }
    ],
-   "name": "Manage an SSH Agent",
-   "type": "string",
    "version_added": "2.19"
   },
   "SSH_AGENT_EXECUTABLE": {
-   "default": "ssh-agent",
+   "name": "Executable to start for the ansible-managed SSH agent",
    "description": "When ``SSH_AGENT`` is ``auto``, the path or name of the ssh agent executable to start.",
+   "default": "ssh-agent",
+   "type": "str",
    "env": [
     {
      "name": "ANSIBLE_SSH_AGENT_EXECUTABLE"
@@ -3653,12 +3834,12 @@
      "section": "connection"
     }
    ],
-   "name": "Executable to start for the ansible-managed SSH agent",
-   "type": "str",
    "version_added": "2.19"
   },
   "SSH_AGENT_KEY_LIFETIME": {
+   "name": "Set a maximum lifetime when adding identities to an agent",
    "description": "For keys inserted into an agent defined by ``SSH_AGENT``, define a lifetime, in seconds, that the key may remain in the agent.",
+   "type": "int",
    "env": [
     {
      "name": "ANSIBLE_SSH_AGENT_KEY_LIFETIME"
@@ -3670,11 +3851,10 @@
      "section": "connection"
     }
    ],
-   "name": "Set a maximum lifetime when adding identities to an agent",
-   "type": "int",
    "version_added": "2.19"
   },
   "STRING_TYPE_FILTERS": {
+   "name": "Filters to preserve strings",
    "default": [
     "string",
     "to_json",
@@ -3684,11 +3864,6 @@
     "ppretty",
     "json"
    ],
-   "deprecated": {
-    "alternatives": "None; native types returned from filters are always preserved.",
-    "version": "2.23",
-    "why": "This option has no effect."
-   },
    "description": [
     "This list of filters avoids 'type conversion' when templating variables.",
     "Useful when you want to avoid conversion into lists or dictionaries for JSON strings, for example."
@@ -3704,10 +3879,15 @@
      "section": "jinja2"
     }
    ],
-   "name": "Filters to preserve strings",
-   "type": "list"
+   "type": "list",
+   "deprecated": {
+    "why": "This option has no effect.",
+    "version": "2.23",
+    "alternatives": "None; native types returned from filters are always preserved."
+   }
   },
   "SYSTEM_WARNINGS": {
+   "name": "System warnings",
    "default": true,
    "description": [
     "Allows disabling of warnings related to potential issues on the system running Ansible itself (not on the managed hosts).",
@@ -3724,11 +3904,12 @@
      "section": "defaults"
     }
    ],
-   "name": "System warnings",
    "type": "boolean"
   },
   "TAGS_RUN": {
+   "name": "Run Tags",
    "default": [],
+   "type": "list",
    "description": "default list of tags to run in your plays, Skip Tags has precedence.",
    "env": [
     {
@@ -3741,12 +3922,12 @@
      "section": "tags"
     }
    ],
-   "name": "Run Tags",
-   "type": "list",
    "version_added": "2.5"
   },
   "TAGS_SKIP": {
+   "name": "Skip Tags",
    "default": [],
+   "type": "list",
    "description": "default list of tags to skip in your plays, has precedence over Run Tags",
    "env": [
     {
@@ -3759,11 +3940,10 @@
      "section": "tags"
     }
    ],
-   "name": "Skip Tags",
-   "type": "list",
    "version_added": "2.5"
   },
   "TARGET_LOG_INFO": {
+   "name": "Target log info",
    "description": "A string to insert into target logging for tracking purposes",
    "env": [
     {
@@ -3776,7 +3956,6 @@
      "section": "defaults"
     }
    ],
-   "name": "Target log info",
    "vars": [
     {
      "name": "ansible_target_log_info"
@@ -3784,28 +3963,8 @@
    ],
    "version_added": "2.17"
   },
-  "TASK_DEBUGGER_IGNORE_ERRORS": {
-   "default": true,
-   "description": [
-    "This option defines whether the task debugger will be invoked on a failed task when ignore_errors=True is specified.",
-    "True specifies that the debugger will honor ignore_errors, and False will not honor ignore_errors."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_TASK_DEBUGGER_IGNORE_ERRORS"
-    }
-   ],
-   "ini": [
-    {
-     "key": "task_debugger_ignore_errors",
-     "section": "defaults"
-    }
-   ],
-   "name": "Whether a failed task with ignore_errors=True will still invoke the debugger",
-   "type": "boolean",
-   "version_added": "2.7"
-  },
   "TASK_TIMEOUT": {
+   "name": "Task Timeout",
    "default": 0,
    "description": [
     "Set the maximum time (in seconds) for a task action to execute in.",
@@ -3824,37 +3983,153 @@
      "section": "defaults"
     }
    ],
-   "name": "Task Timeout",
    "type": "integer",
    "version_added": "2.10"
   },
-  "TRANSFORM_INVALID_GROUP_CHARS": {
-   "choices": {
-    "always": "it will replace any invalid characters with '_' (underscore) and warn the user",
-    "ignore": "it does the same as 'never', without issuing a warning",
-    "never": "it will allow for the group name but warn about the issue",
-    "silently": "it does the same as 'always', without issuing a warning"
-   },
-   "default": "never",
+  "_TEMPLAR_SANDBOX_MODE": {
+   "name": "Control Jinja template sandbox behavior",
+   "default": "default",
    "description": [
-    "Make ansible transform invalid characters in group names supplied by inventory sources."
+    "The default Jinja sandbox behavior blocks template access to all `_` prefixed object attributes and known collection mutation methods (e.g., `dict.clear()`, `list.append()`)."
+   ],
+   "type": "choices",
+   "choices": [
+    "default",
+    "allow_unsafe_attributes"
    ],
    "env": [
     {
-     "name": "ANSIBLE_TRANSFORM_INVALID_GROUP_CHARS"
+     "name": "_ANSIBLE_TEMPLAR_SANDBOX_MODE"
+    }
+   ],
+   "deprecated": {
+    "why": "controlling sandbox behavior is a temporary workaround",
+    "version": "2.23"
+   }
+  },
+  "_TEMPLAR_UNKNOWN_TYPE_CONVERSION": {
+   "name": "Templar unknown type conversion behavior",
+   "default": "warning",
+   "description": [
+    "Action to take when an unknown type is converted for variable storage during template finalization.",
+    "This setting has no effect on the inability to store unsupported variable types as the result of templating.",
+    "Experimental diagnostic feature, subject to change."
+   ],
+   "type": "choices",
+   "choices": {
+    "error": "issue a 'fatal' error and stop the play",
+    "warning": "issue a warning but continue",
+    "ignore": "just continue silently"
+   },
+   "env": [
+    {
+     "name": "_ANSIBLE_TEMPLAR_UNKNOWN_TYPE_CONVERSION"
+    }
+   ],
+   "version_added": "2.19"
+  },
+  "_TEMPLAR_UNKNOWN_TYPE_ENCOUNTERED": {
+   "name": "Templar unknown type encountered behavior",
+   "default": "ignore",
+   "description": [
+    "Action to take when an unknown type is encountered inside a template pipeline.",
+    "Experimental diagnostic feature, subject to change."
+   ],
+   "type": "choices",
+   "choices": {
+    "error": "issue a 'fatal' error and stop the play",
+    "warning": "issue a warning but continue",
+    "ignore": "just continue silently"
+   },
+   "env": [
+    {
+     "name": "_ANSIBLE_TEMPLAR_UNKNOWN_TYPE_ENCOUNTERED"
+    }
+   ],
+   "version_added": "2.19"
+  },
+  "_TEMPLAR_UNTRUSTED_TEMPLATE_BEHAVIOR": {
+   "name": "Templar untrusted template behavior",
+   "default": "ignore",
+   "description": [
+    "Action to take when processing of an untrusted template is skipped.",
+    "For `ignore` or `warn`, the input template string is returned as-is.",
+    "This setting has no effect on expressions.",
+    "Experimental diagnostic feature, subject to change."
+   ],
+   "type": "choices",
+   "choices": {
+    "error": "issue a 'fatal' error and stop the play",
+    "warning": "issue a warning but continue",
+    "ignore": "just continue silently"
+   },
+   "env": [
+    {
+     "name": "_ANSIBLE_TEMPLAR_UNTRUSTED_TEMPLATE_BEHAVIOR"
+    }
+   ],
+   "version_added": "2.19"
+  },
+  "WORKER_SESSION_ISOLATION": {
+   "name": "Control worker session isolation",
+   "description": [
+    "Ansible forked workers run session-isolated by default to avoid contention on shared TTYs.",
+    "If access to the inherited parent TTY is required, set this option to ``false`` to disable session isolation.",
+    "Disabling session isolation should be limited to the smallest possible scope by setting the ``ansible_worker_session_isolation`` variable on individual tasks, blocks, plays, roles, or hosts as needed."
+   ],
+   "default": true,
+   "env": [
+    {
+     "name": "ANSIBLE_WORKER_SESSION_ISOLATION"
     }
    ],
    "ini": [
     {
-     "key": "force_valid_group_names",
+     "key": "worker_session_isolation",
      "section": "defaults"
     }
    ],
-   "name": "Transform invalid characters in group names",
-   "type": "string",
-   "version_added": "2.8"
+   "vars": [
+    {
+     "name": "ansible_worker_session_isolation"
+    }
+   ],
+   "type": "boolean",
+   "version_added": "2.21"
+  },
+  "WORKER_SHUTDOWN_POLL_COUNT": {
+   "name": "Worker Shutdown Poll Count",
+   "default": 0,
+   "description": [
+    "The maximum number of times to check Task Queue Manager worker processes to verify they have exited cleanly.",
+    "After this limit is reached any worker processes still running will be terminated.",
+    "This is for internal use only."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_WORKER_SHUTDOWN_POLL_COUNT"
+    }
+   ],
+   "type": "integer",
+   "version_added": "2.10"
+  },
+  "WORKER_SHUTDOWN_POLL_DELAY": {
+   "name": "Worker Shutdown Poll Delay",
+   "default": 0.1,
+   "description": [
+    "The number of seconds to sleep between polling loops when checking Task Queue Manager worker processes to verify they have exited cleanly.",
+    "This is for internal use only."
+   ],
+   "env": [
+    {
+     "name": "ANSIBLE_WORKER_SHUTDOWN_POLL_DELAY"
+    }
+   ],
+   "type": "float",
+   "version_added": "2.10"
   },
   "USE_PERSISTENT_CONNECTIONS": {
+   "name": "Persistence",
    "default": false,
    "description": "Toggles the use of persistence for connections.",
    "env": [
@@ -3868,29 +4143,10 @@
      "section": "defaults"
     }
    ],
-   "name": "Persistence",
    "type": "boolean"
   },
-  "VALIDATE_ACTION_GROUP_METADATA": {
-   "default": true,
-   "description": [
-    "A toggle to disable validating a collection's 'metadata' entry for a module_defaults action group. Metadata containing unexpected fields or value types will produce a warning when this is True."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_VALIDATE_ACTION_GROUP_METADATA"
-    }
-   ],
-   "ini": [
-    {
-     "key": "validate_action_group_metadata",
-     "section": "defaults"
-    }
-   ],
-   "type": "bool",
-   "version_added": "2.12"
-  },
   "VARIABLE_PLUGINS_ENABLED": {
+   "name": "Vars plugin enabled list",
    "default": [
     "host_group_vars"
    ],
@@ -3906,11 +4162,11 @@
      "section": "defaults"
     }
    ],
-   "name": "Vars plugin enabled list",
    "type": "list",
    "version_added": "2.10"
   },
   "VARIABLE_PRECEDENCE": {
+   "name": "Group variable precedence",
    "default": [
     "all_inventory",
     "groups_inventory",
@@ -3931,47 +4187,11 @@
      "section": "defaults"
     }
    ],
-   "name": "Group variable precedence",
    "type": "list",
    "version_added": "2.4"
   },
-  "VAULT_ENCRYPT_SALT": {
-   "default": null,
-   "description": "The salt to use for the vault encryption. If it is not provided, a random salt will be used.",
-   "env": [
-    {
-     "name": "ANSIBLE_VAULT_ENCRYPT_SALT"
-    }
-   ],
-   "ini": [
-    {
-     "key": "vault_encrypt_salt",
-     "section": "defaults"
-    }
-   ],
-   "name": "Vault salt to use for encryption",
-   "version_added": "2.15"
-  },
-  "VERBOSE_TO_STDERR": {
-   "default": false,
-   "description": [
-    "Force 'verbose' option to use stderr instead of stdout"
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_VERBOSE_TO_STDERR"
-    }
-   ],
-   "ini": [
-    {
-     "key": "verbose_to_stderr",
-     "section": "defaults"
-    }
-   ],
-   "type": "bool",
-   "version_added": "2.8"
-  },
   "WIN_ASYNC_STARTUP_TIMEOUT": {
+   "name": "Windows Async Startup Timeout",
    "default": 5,
    "description": [
     "For asynchronous tasks in Ansible (covered in Asynchronous Actions and Polling), this is how long, in seconds, to wait for the task spawned by Ansible to connect back to the named pipe used on Windows systems. The default is 5 seconds. This can be too low on slower systems, or systems under heavy load.",
@@ -3988,7 +4208,6 @@
      "section": "defaults"
     }
    ],
-   "name": "Windows Async Startup Timeout",
    "type": "integer",
    "vars": [
     {
@@ -3997,65 +4216,8 @@
    ],
    "version_added": "2.10"
   },
-  "WORKER_SESSION_ISOLATION": {
-   "default": true,
-   "description": [
-    "Ansible forked workers run session-isolated by default to avoid contention on shared TTYs.",
-    "If access to the inherited parent TTY is required, set this option to ``false`` to disable session isolation.",
-    "Disabling session isolation should be limited to the smallest possible scope by setting the ``ansible_worker_session_isolation`` variable on individual tasks, blocks, plays, roles, or hosts as needed."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_WORKER_SESSION_ISOLATION"
-    }
-   ],
-   "ini": [
-    {
-     "key": "worker_session_isolation",
-     "section": "defaults"
-    }
-   ],
-   "name": "Control worker session isolation",
-   "type": "boolean",
-   "vars": [
-    {
-     "name": "ansible_worker_session_isolation"
-    }
-   ],
-   "version_added": "2.21"
-  },
-  "WORKER_SHUTDOWN_POLL_COUNT": {
-   "default": 0,
-   "description": [
-    "The maximum number of times to check Task Queue Manager worker processes to verify they have exited cleanly.",
-    "After this limit is reached any worker processes still running will be terminated.",
-    "This is for internal use only."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_WORKER_SHUTDOWN_POLL_COUNT"
-    }
-   ],
-   "name": "Worker Shutdown Poll Count",
-   "type": "integer",
-   "version_added": "2.10"
-  },
-  "WORKER_SHUTDOWN_POLL_DELAY": {
-   "default": 0.1,
-   "description": [
-    "The number of seconds to sleep between polling loops when checking Task Queue Manager worker processes to verify they have exited cleanly.",
-    "This is for internal use only."
-   ],
-   "env": [
-    {
-     "name": "ANSIBLE_WORKER_SHUTDOWN_POLL_DELAY"
-    }
-   ],
-   "name": "Worker Shutdown Poll Delay",
-   "type": "float",
-   "version_added": "2.10"
-  },
   "YAML_FILENAME_EXTENSIONS": {
+   "name": "Valid YAML extensions",
    "default": [
     ".yml",
     ".yaml",
@@ -4072,261 +4234,99 @@
    ],
    "ini": [
     {
-     "key": "yaml_valid_extensions",
-     "section": "defaults"
+     "section": "defaults",
+     "key": "yaml_valid_extensions"
     }
    ],
-   "name": "Valid YAML extensions",
    "type": "list"
   },
-  "_ANSIBALLZ_COVERAGE_CONFIG": {
-   "description": [
-    "Enables and configures the AnsiballZ code coverage extension.",
-    "This is for internal use only."
-   ],
+  "NETCONF_SSH_CONFIG": {
+   "description": "This variable is used to enable bastion/jump host with netconf connection. If set to True the bastion/jump host ssh settings should be present in ~/.ssh/config file, alternatively it can be set to custom ssh configuration file path to read the bastion/jump host settings.",
    "env": [
     {
-     "name": "_ANSIBLE_ANSIBALLZ_COVERAGE_CONFIG"
+     "name": "ANSIBLE_NETCONF_SSH_CONFIG"
     }
    ],
-   "name": "Configure the AnsiballZ code coverage extension",
-   "vars": [
+   "ini": [
     {
-     "name": "_ansible_ansiballz_coverage_config"
+     "key": "ssh_config",
+     "section": "netconf_connection"
     }
    ],
-   "version_added": "2.19"
+   "yaml": {
+    "key": "netconf_connection.ssh_config"
+   },
+   "default": null
   },
-  "_ANSIBALLZ_DEBUGPY_CONFIG": {
+  "VALIDATE_ACTION_GROUP_METADATA": {
+   "version_added": "2.12",
    "description": [
-    "Enables and configures the AnsiballZ remote debugging extension for debugpy.",
-    "This is for internal use only."
+    "A toggle to disable validating a collection's 'metadata' entry for a module_defaults action group. Metadata containing unexpected fields or value types will produce a warning when this is True."
    ],
-   "env": [
-    {
-     "name": "_ANSIBLE_ANSIBALLZ_DEBUGPY_CONFIG"
-    }
-   ],
-   "name": "Configure the AnsiballZ remote debugging extension for debugpy",
-   "vars": [
-    {
-     "name": "_ansible_ansiballz_debugpy_config"
-    }
-   ],
-   "version_added": "2.20"
-  },
-  "_ANSIBALLZ_PWSH_COMPRESSION": {
    "default": true,
-   "description": [
-    "Enables or disables compression used for PowerShell AnsiballZ data.",
-    "This is for internal use only and may be removed without warning."
-   ],
    "env": [
     {
-     "name": "_ANSIBLE_ANSIBALLZ_PWSH_COMPRESSION"
+     "name": "ANSIBLE_VALIDATE_ACTION_GROUP_METADATA"
     }
    ],
-   "name": "Enable or disable compression used for PowerShell AnsiballZ data",
-   "type": "boolean",
-   "version_added": "2.22"
+   "ini": [
+    {
+     "section": "defaults",
+     "key": "validate_action_group_metadata"
+    }
+   ],
+   "type": "bool"
   },
-  "_ANSIBALLZ_PYDEVD_CONFIG": {
+  "VERBOSE_TO_STDERR": {
+   "version_added": "2.8",
    "description": [
-    "Enables and configures the AnsiballZ remote debugging extension for pydevd.",
-    "This is for internal use only."
+    "Force 'verbose' option to use stderr instead of stdout"
    ],
-   "env": [
-    {
-     "name": "_ANSIBLE_ANSIBALLZ_PYDEVD_CONFIG"
-    }
-   ],
-   "name": "Configure the AnsiballZ remote debugging extension for pydevd",
-   "vars": [
-    {
-     "name": "_ansible_ansiballz_pydevd_config"
-    }
-   ],
-   "version_added": "2.20"
-  },
-  "_ANSIBLE_CONNECTION_PATH": {
-   "description": [
-    "For internal use only."
-   ],
-   "env": [
-    {
-     "name": "_ANSIBLE_CONNECTION_PATH"
-    }
-   ],
-   "name": "Overrides the location of the Ansible persistent connection helper script.",
-   "type": "path",
-   "version_added": "2.18"
-  },
-  "_CALLBACK_DISPATCH_ERROR_BEHAVIOR": {
-   "choices": {
-    "error": "issue a 'fatal' error and stop the play",
-    "ignore": "just continue silently",
-    "warning": "issue a warning but continue"
-   },
-   "default": "warning",
-   "description": [
-    "Action to take when a callback dispatch results in an error."
-   ],
-   "env": [
-    {
-     "name": "_ANSIBLE_CALLBACK_DISPATCH_ERROR_BEHAVIOR"
-    }
-   ],
-   "name": "Callback dispatch error behavior",
-   "type": "choices",
-   "version_added": "2.19"
-  },
-  "_MODULE_METADATA": {
    "default": false,
-   "description": [
-    "Enables experimental module-level metadata controls for serialization profile selection.",
-    "This is for internal use only."
-   ],
    "env": [
     {
-     "name": "_ANSIBLE_MODULE_METADATA"
+     "name": "ANSIBLE_VERBOSE_TO_STDERR"
     }
    ],
-   "name": "Enable experimental module metadata",
-   "type": "boolean",
-   "version_added": "2.19"
-  },
-  "_SECRETS_INPUT_FILES": {
-   "default": [],
-   "description": [
-    "A list of files used to pre-seed the values that Ansible masks from its output.",
-    "Each file is either YAML or JSON and must be a mapping with a ``version`` key (currently only ``1`` is supported) and a ``secrets`` key containing a list of strings. Every value in ``secrets`` is registered so that it is redacted wherever it would otherwise appear in Ansible output.",
-    "A file with the executable bit set is run instead of read, and its stdout is parsed as the YAML or JSON document.",
-    "This is for internal use only and may change or be removed without notice."
-   ],
-   "env": [
+   "ini": [
     {
-     "name": "_ANSIBLE_SECRETS_INPUT_FILES"
+     "section": "defaults",
+     "key": "verbose_to_stderr"
     }
    ],
-   "name": "Files used to pre-seed secrets for output masking",
-   "type": "pathlist",
-   "version_added": "2.22"
-  },
-  "_TEMPLAR_SANDBOX_MODE": {
-   "choices": [
-    "default",
-    "allow_unsafe_attributes"
-   ],
-   "default": "default",
-   "deprecated": {
-    "version": "2.23",
-    "why": "controlling sandbox behavior is a temporary workaround"
-   },
-   "description": [
-    "The default Jinja sandbox behavior blocks template access to all `_` prefixed object attributes and known collection mutation methods (e.g., `dict.clear()`, `list.append()`)."
-   ],
-   "env": [
-    {
-     "name": "_ANSIBLE_TEMPLAR_SANDBOX_MODE"
-    }
-   ],
-   "name": "Control Jinja template sandbox behavior",
-   "type": "choices"
-  },
-  "_TEMPLAR_UNKNOWN_TYPE_CONVERSION": {
-   "choices": {
-    "error": "issue a 'fatal' error and stop the play",
-    "ignore": "just continue silently",
-    "warning": "issue a warning but continue"
-   },
-   "default": "warning",
-   "description": [
-    "Action to take when an unknown type is converted for variable storage during template finalization.",
-    "This setting has no effect on the inability to store unsupported variable types as the result of templating.",
-    "Experimental diagnostic feature, subject to change."
-   ],
-   "env": [
-    {
-     "name": "_ANSIBLE_TEMPLAR_UNKNOWN_TYPE_CONVERSION"
-    }
-   ],
-   "name": "Templar unknown type conversion behavior",
-   "type": "choices",
-   "version_added": "2.19"
-  },
-  "_TEMPLAR_UNKNOWN_TYPE_ENCOUNTERED": {
-   "choices": {
-    "error": "issue a 'fatal' error and stop the play",
-    "ignore": "just continue silently",
-    "warning": "issue a warning but continue"
-   },
-   "default": "ignore",
-   "description": [
-    "Action to take when an unknown type is encountered inside a template pipeline.",
-    "Experimental diagnostic feature, subject to change."
-   ],
-   "env": [
-    {
-     "name": "_ANSIBLE_TEMPLAR_UNKNOWN_TYPE_ENCOUNTERED"
-    }
-   ],
-   "name": "Templar unknown type encountered behavior",
-   "type": "choices",
-   "version_added": "2.19"
-  },
-  "_TEMPLAR_UNTRUSTED_TEMPLATE_BEHAVIOR": {
-   "choices": {
-    "error": "issue a 'fatal' error and stop the play",
-    "ignore": "just continue silently",
-    "warning": "issue a warning but continue"
-   },
-   "default": "ignore",
-   "description": [
-    "Action to take when processing of an untrusted template is skipped.",
-    "For `ignore` or `warn`, the input template string is returned as-is.",
-    "This setting has no effect on expressions.",
-    "Experimental diagnostic feature, subject to change."
-   ],
-   "env": [
-    {
-     "name": "_ANSIBLE_TEMPLAR_UNTRUSTED_TEMPLATE_BEHAVIOR"
-    }
-   ],
-   "name": "Templar untrusted template behavior",
-   "type": "choices",
-   "version_added": "2.19"
+   "type": "bool"
   },
   "_Z_TEST_ENTRY": {
+   "name": "testentry",
    "description": "for tests",
    "env": [
     {
      "name": "ANSIBLE_TEST_ENTRY"
     },
     {
+     "name": "ANSIBLE_TEST_ENTRY_D",
      "deprecated": {
-      "alternatives": "nothing",
+      "why": "for testing",
       "version": "3.30",
-      "why": "for testing"
-     },
-     "name": "ANSIBLE_TEST_ENTRY_D"
+      "alternatives": "nothing"
+     }
     }
    ],
    "ini": [
     {
-     "key": "valid",
-     "section": "testing"
+     "section": "testing",
+     "key": "valid"
     },
     {
-     "deprecated": {
-      "alternatives": "nothing",
-      "version": "3.30",
-      "why": "for testing"
-     },
+     "section": "testing",
      "key": "deprecated",
-     "section": "testing"
+     "deprecated": {
+      "why": "for testing",
+      "version": "3.30",
+      "alternatives": "nothing"
+     }
     }
    ],
-   "name": "testentry",
    "vars": [
     {
      "name": "_z_test_entry"
@@ -4334,12 +4334,14 @@
    ]
   },
   "_Z_TEST_ENTRY_2": {
-   "deprecated": {
-    "alternatives": "nothing",
-    "version": "3.30",
-    "why": "for testing"
-   },
+   "version_added": "2.18",
+   "name": "testentry",
    "description": "for tests",
+   "deprecated": {
+    "why": "for testing",
+    "version": "3.30",
+    "alternatives": "nothing"
+   },
    "env": [
     {
      "name": "ANSIBLE_TEST_ENTRY2"
@@ -4347,16 +4349,17 @@
    ],
    "ini": [
     {
-     "key": "valid2",
-     "section": "testing"
+     "section": "testing",
+     "key": "valid2"
     }
-   ],
-   "name": "testentry",
-   "version_added": "2.18"
+   ]
   },
   "_Z_TEST_ENTRY_3": {
-   "default": "{{ANSIBLE_HOME}}",
+   "version_added": "2.21",
+   "name": "testentry",
    "description": "for tests",
+   "type": "path",
+   "default": "{{ANSIBLE_HOME}}",
    "env": [
     {
      "name": "ANSIBLE_TEST_ENTRY3"
@@ -4364,13 +4367,10 @@
    ],
    "ini": [
     {
-     "key": "valid3",
-     "section": "testing"
+     "section": "testing",
+     "key": "valid3"
     }
-   ],
-   "name": "testentry",
-   "type": "path",
-   "version_added": "2.21"
+   ]
   }
  }
 }

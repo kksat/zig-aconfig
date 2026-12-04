@@ -44,7 +44,7 @@ def main() -> int:
         'base_defs': defs,
     }
     with open(out_path, 'w', encoding='utf-8') as f:
-        json.dump(doc, f, sort_keys=True, indent=1, ensure_ascii=True)
+        json.dump(doc, f, sort_keys=False, indent=1, ensure_ascii=True)
         f.write('\n')
     print(f'wrote {out_path}: {len(defs)} settings from ansible-core {version}')
     return 0

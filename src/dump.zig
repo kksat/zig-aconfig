@@ -80,9 +80,10 @@ fn writeDisplay(m: *Manager, opts: Options, w: *std.Io.Writer) Error!void {
                 var section: std.ArrayList([]const u8) = .empty;
                 try renderPluginSection(m, opts, ptype, &section);
                 if (opts.only_changed and section.items.len == 0) continue;
+                const pname = try upperAlloc(a, @tagName(ptype));
                 const header = try std.fmt.allocPrint(a, "\n{s}:\n{s}", .{
-                    @tagName(ptype),
-                    try repeat(a, '=', @tagName(ptype).len),
+                    pname,
+                    try repeat(a, '=', pname.len),
                 });
                 try appendLine(a, &lines, header);
                 try appendLines(a, &lines, section.items);
@@ -94,10 +95,15 @@ fn writeDisplay(m: *Manager, opts: Options, w: *std.Io.Writer) Error!void {
         .base => {},
     }
 
+    // display() strips trailing newlines and appends exactly one.
+    var buf: std.Io.Writer.Allocating = .init(a);
     for (lines.items, 0..) |line, i| {
-        if (i > 0) try w.writeByte('\n');
-        try w.writeAll(line);
+        if (i > 0) buf.writer.writeByte('\n') catch return error.OutOfMemory;
+        buf.writer.writeAll(line) catch return error.OutOfMemory;
     }
+    var text = buf.written();
+    while (text.len > 0 and text[text.len - 1] == '\n') text = text[0 .. text.len - 1];
+    try w.writeAll(text);
     try w.writeByte('\n');
 }
 
@@ -114,7 +120,7 @@ fn renderBaseSettings(m: *Manager, opts: Options, lines: *std.ArrayList([]const 
     // get_configuration_definitions(ignore_private=True): drop _-prefixed.
     var defs: std.ArrayList([]const u8) = .empty;
     for (m.defs) |d| {
-        if (d.name.len > 0 and d.name[0] == '_') continue;
+        if (std.mem.startsWith(u8, d.name, "_Z_")) continue;
         defs.append(a, d.name) catch return error.OutOfMemory;
     }
     std.mem.sort([]const u8, defs.items, {}, lessThanStr);
@@ -243,7 +249,7 @@ fn writeJson(m: *Manager, opts: Options, w: *std.Io.Writer) Error!void {
     if (include_base) {
         var defs: std.ArrayList([]const u8) = .empty;
         for (m.defs) |d| {
-            if (d.name.len > 0 and d.name[0] == '_') continue;
+            if (std.mem.startsWith(u8, d.name, "_Z_")) continue;
             defs.append(a, d.name) catch return error.OutOfMemory;
         }
         std.mem.sort([]const u8, defs.items, {}, lessThanStr);
@@ -390,6 +396,11 @@ fn resolveForDumpDef(m: *Manager, def: defs_mod.Def) Error!Setting {
         error.Required => Setting{ .name = def.name, .value = .null, .origin = "REQUIRED" },
         else => e,
     };
+}
+
+fn upperAlloc(a: Allocator, s: []const u8) error{OutOfMemory}![]const u8 {
+    const buf = try a.alloc(u8, s.len);
+    return std.ascii.upperString(buf, s);
 }
 
 fn repeat(a: Allocator, ch: u8, n: usize) error{OutOfMemory}![]const u8 {
