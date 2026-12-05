@@ -31,6 +31,29 @@ var m = try aconfig.Manager.init(a, io, .{
   config file; setting values resolve on first access (the constants
   map builds on first resolution).
 
+## ansible-core version contract
+
+aconfig resolves against **vendored** definitions from the pinned
+ansible-core line (2.22.0), not the installed core's `base.yml`. The
+installed version is an *input* to gate on, like zig-adoc's contract:
+
+```zig
+const v = try aconfig.core.probe(a, io, ansible_home); // release.py / dist-info
+switch (aconfig.core.support(v)) {
+    .supported => {},    // same major.minor as the pin (2.22.x)
+    .untested => {},     // stable core, different minor: resolves, unverified
+    .unsupported => {},  // pre-release or different major
+}
+```
+
+`Manager.installedCore()` is the handle-level convenience (null when no
+`ansible_home` was given). A consumer that already gates through
+zig-adoc's probe can keep doing so — both libraries pin the same line —
+but aconfig's own gate stays correct if the pins ever diverge. The
+pinned-vs-vendored consistency is unit-tested: re-vendoring
+`src/base_defs.json` without bumping `aconfig.core.pinned` fails
+`zig build test`.
+
 ## Reading settings
 
 ```zig
@@ -163,3 +186,29 @@ Notes:
 - **Cost.** One config-file read and ~220 setting resolutions in
   process (sub-millisecond); the subprocess costs a Python interpreter
   boot (~150 ms) per server lifetime, plus PATH-dependent behavior.
+
+## Depending on zig-adoc directly alongside zig-aconfig
+
+Consumers that use zig-adoc in their own right (zals embeds both) must
+create **both** dependency accesses with identical build options:
+
+```zig
+// build.zig — both with the same .target/.optimize, or the build fails:
+const adoc_dep = b.dependency("adoc", .{ .target = target, .optimize = optimize });
+const aconfig_dep = b.dependency("aconfig", .{ .target = target, .optimize = optimize });
+```
+
+Zig keys module instances by (name, options); passing different
+`target`/`optimize` (or omitting them on one side while a shared build
+option differs) makes the package manager build zig-adoc twice and fail
+with:
+
+```
+error: file exists in modules 'adoc' and 'adoc0'
+```
+
+because zig-aconfig's `aconfig` module and the consumer's own `adoc`
+import now resolve to two distinct adoc modules that both want the same
+source files. One `b.dependency("adoc", ...)` call site pattern, copied
+verbatim for both consumers of the pair, avoids the whole class of
+failure.

@@ -6,6 +6,7 @@ const std = @import("std");
 /// embedders that build registries.
 pub const adoc = @import("adoc");
 
+pub const core = @import("core.zig");
 pub const env = @import("env.zig");
 pub const ini = @import("ini.zig");
 pub const path = @import("path.zig");
@@ -21,6 +22,7 @@ pub const Manager = manager.Manager;
 pub const Setting = manager.Setting;
 
 test {
+    _ = @import("core.zig");
     _ = @import("env.zig");
     _ = @import("ini.zig");
     _ = @import("path.zig");

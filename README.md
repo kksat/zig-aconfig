@@ -86,10 +86,20 @@ and known deviations.
 
 Parity is pinned to ansible-core 2.22.0 (see `requirements.txt`): the
 vendored base definitions and the dump semantics are byte-exact only for
-that line. Other installed versions are not probed; the pinned data is
-always what aconfig resolves against. Re-vendor with
-`tools/gen_base_defs.py <ansible-home> src/base_defs.json` when bumping
-the pin, then regenerate goldens and re-run the comparison.
+that line. aconfig resolves against the vendored data regardless of the
+installed core, so the installed version is a contract to gate on:
+
+| installed core | status | behavior |
+| --- | --- | --- |
+| 2.22.x | supported | byte-identical to `ansible-config dump` |
+| other 2.x stable | untested | resolves; drift not verified |
+| pre-release / other major | unsupported | gate and fall back |
+
+Probe with `aconfig.core.probe(a, io, ansible_home)` and classify with
+`aconfig.core.support(v)` (`Manager.installedCore()` on the handle). The
+pin and the vendored data are cross-checked by a unit test. Re-vendor
+with `tools/gen_base_defs.py <ansible-home> src/base_defs.json` when
+bumping the pin, then regenerate goldens and re-run the comparison.
 
 ## Relation to zig-adoc
 

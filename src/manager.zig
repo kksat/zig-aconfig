@@ -66,7 +66,10 @@ pub const Manager = struct {
     path_ctx: path_mod.Ctx,
 
     defs: []Def,
-    core_version: []const u8,
+    /// The ansible-core version the vendored definitions were generated
+    /// from (NOT the installed core — probe that with `core.probe` /
+    /// `Manager.installedCore`).
+    defs_core_version: []const u8,
 
     config_file: ?[]const u8,
     /// True when the config file came from an explicit `-c` override
@@ -108,7 +111,7 @@ pub const Manager = struct {
                 .cwd = opts.cwd,
             },
             .defs = loaded.defs,
-            .core_version = loaded.core_version,
+            .defs_core_version = loaded.core_version,
             .config_file = null,
             .constants = .{},
             .plugin_defs = std.StringHashMap([]Def).init(a),
@@ -379,6 +382,14 @@ pub const Manager = struct {
     /// build registries).
     pub fn ansibleHome(self: *const Manager) ?[]const u8 {
         return self.opts.ansible_home;
+    }
+
+    /// Probe the installed ansible-core version under `ansible_home`
+    /// (the version contract — see `core.support`). Null when no
+    /// ansible_home was given or the install cannot be probed.
+    pub fn installedCore(self: *Manager) ?@import("core.zig").Version {
+        const home = self.opts.ansible_home orelse return null;
+        return @import("core.zig").probe(self.a, self.io, home) catch null;
     }
 
     /// COLLECTIONS_PATHS as a string list (the zals module-index input).

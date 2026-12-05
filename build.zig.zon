@@ -37,7 +37,6 @@
             .hash = "zig_adoc-0.2.0-uAWqaMxsCwB8PkQODi9r7ITDv26q3bChlHZ7RqGrcnkF",
         },
     },
-    // The docs directory is included for embedding/parity guides.
     // Specifies the set of files and directories that are included in this package.
     // Only files and directories listed here are included in the `hash`
     // that is computed for this package. Only files listed here will remain on disk
