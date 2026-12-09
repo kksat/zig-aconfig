@@ -125,7 +125,10 @@ pub fn unfrackpath(ctx: Ctx, path: []const u8, basedir: ?[]const u8) []const u8 
 
     const expanded = expandVars(ctx, expandUser(ctx, path));
     var joined: []const u8 = expanded;
-    if (expanded.len == 0 or expanded[0] != '/') {
+    // `isAbsolute` keeps POSIX behavior (`path[0] == '/'`) on posix targets
+    // while also recognizing drive-letter and UNC paths on Windows, where
+    // home/cwd roots look like `C:\...` and must not be prefixed with cwd.
+    if (expanded.len == 0 or !std.fs.path.isAbsolute(expanded)) {
         joined = std.fmt.allocPrint(ctx.a, "{s}/{s}", .{ base, expanded }) catch expanded;
     }
     return normPath(ctx.a, joined);

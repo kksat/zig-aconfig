@@ -130,10 +130,21 @@ pub fn ensureType(a: Allocator, ctx: Ctx, value: Value, type_name: ?[]const u8) 
         .pathspec => switch (value) {
             .string => |s| {
                 var items: std.ArrayList(Value) = .empty;
-                var it = std.mem.splitScalar(u8, s, ':');
-                while (it.next()) |part| {
-                    if (part.len == 0) continue;
-                    try items.append(a, .{ .string = try resolvePathValue(a, ctx, part) });
+                // Split on `:` like os.pathsep on POSIX, but keep Windows
+                // drive specs (`C:\...`) intact: templated defaults embed
+                // the (already expanded) ANSIBLE_HOME before this split.
+                var start: usize = 0;
+                var i: usize = 0;
+                while (i < s.len) : (i += 1) {
+                    if (s[i] != ':') continue;
+                    if (i == start + 1 and std.ascii.isAlphabetic(s[start])) continue;
+                    if (i > start) {
+                        try items.append(a, .{ .string = try resolvePathValue(a, ctx, s[start..i]) });
+                    }
+                    start = i + 1;
+                }
+                if (start < s.len) {
+                    try items.append(a, .{ .string = try resolvePathValue(a, ctx, s[start..]) });
                 }
                 return .{ .list = try items.toOwnedSlice(a) };
             },
@@ -311,6 +322,12 @@ test "ensure type basics" {
     const ps = try ensureType(a, ctx, .{ .string = "/x/y:~/z" }, "pathspec");
     try testing.expectEqual(@as(usize, 2), ps.list.len);
     try testing.expectEqualStrings("/home/u/z", ps.list[1].string);
+
+    // Windows drive specs survive the `:` split (templated defaults embed
+    // an expanded ANSIBLE_HOME like `C:\\...` before this runs).
+    const ps_drive = try ensureType(a, ctx, .{ .string = "C:\\a\\b:/posix/two" }, "pathspec");
+    try testing.expectEqual(@as(usize, 2), ps_drive.list.len);
+    try testing.expectEqualStrings("/posix/two", ps_drive.list[1].string);
 
     const pl = try ensureType(a, ctx, .{ .string = " /a , /b " }, "pathlist");
     try testing.expectEqualStrings("/a", pl.list[0].string);

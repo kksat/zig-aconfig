@@ -210,6 +210,16 @@ fn envFromString(a: std.mem.Allocator, s: []const u8) !aconfig.env.EnvSource {
 /// fixed marker.
 fn normalize(a: std.mem.Allocator, root: []const u8, text: []const u8) ![]const u8 {
     var out = try replaceAll(a, text, root, "<ROOT>");
+    // Paths also live inside JSON strings and Python-repr'd list elements
+    // where Windows roots get every backslash escaped (`D:\\a\\...`);
+    // replace the escaped form too so the golden bytes stay
+    // platform-independent.
+    {
+        var esc: std.Io.Writer.Allocating = .init(a);
+        try adoc.value.writeJsonString(&esc.writer, root);
+        const escaped = esc.written();
+        out = try replaceAll(a, out, escaped[1 .. escaped.len - 1], "<ROOT>");
+    }
     // DEFAULT_LOCAL_TMP: ~/.ansible/tmp/ansible-local-<pid><random>
     var i: usize = 0;
     while (std.mem.indexOfPos(u8, out, i, "ansible-local-")) |start| {

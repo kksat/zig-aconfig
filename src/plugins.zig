@@ -515,8 +515,31 @@ fn walkPackageDirs(a: Allocator, io: std.Io, dirs: *std.ArrayList(DirEntry), dir
 }
 
 fn isSymlink(io: std.Io, path: []const u8) bool {
+    const st = std.Io.Dir.cwd().statFile(io, path, .{ .follow_symlinks = false }) catch return false;
+    if (st.kind == .sym_link) return true;
+    // Windows without symlink support (core.symlinks=false) checks git
+    // symlinks out as tiny regular files holding the target path; treat
+    // that materialization as a symlink too so alias fixtures stay
+    // aliases on every platform.
+    return isGitMaterializedSymlink(io, path);
+}
+
+/// A regular file whose whole content is a single relative `.py` target
+/// that exists next to it — exactly what git writes for a symlink when
+/// it cannot create one.
+fn isGitMaterializedSymlink(io: std.Io, path: []const u8) bool {
     const st = std.Io.Dir.cwd().statFile(io, path, .{}) catch return false;
-    return st.kind == .sym_link;
+    if (st.kind != .file or st.size > 260) return false;
+    const a = std.heap.page_allocator;
+    const content = adoc.fsio.readFile(a, io, path, st.size) orelse return false;
+    defer a.free(content);
+    if (std.mem.indexOfScalar(u8, content, '\n') != null) return false;
+    if (!std.mem.endsWith(u8, content, ".py")) return false;
+    var buf: [std.fs.max_path_bytes]u8 = undefined;
+    const dir = std.fs.path.dirname(path) orelse ".";
+    const joined = std.fmt.bufPrint(&buf, "{s}/{s}", .{ dir, content }) catch return false;
+    const target_st = std.Io.Dir.cwd().statFile(io, joined, .{}) catch return false;
+    return target_st.kind == .file;
 }
 
 fn containsPath(dirs: []const DirEntry, p: []const u8) bool {
