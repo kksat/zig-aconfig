@@ -444,6 +444,9 @@ fn isDir(io: std.Io, path: []const u8) bool {
 }
 
 fn cwdWorldWritable(io: std.Io, cwd: []const u8) bool {
+    // On Windows, `Io.File.Permissions` is a DWORD-backed attributes enum with
+    // no POSIX mode, so the world-writable check does not apply.
+    if (@import("builtin").os.tag == .windows) return false;
     const st = std.Io.Dir.cwd().statFile(io, cwd, .{}) catch return false;
     return st.permissions.toMode() & 0o002 != 0;
 }
