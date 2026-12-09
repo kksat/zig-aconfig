@@ -4,6 +4,7 @@
 //! `unquote` and path-resolution behavior.
 
 const std = @import("std");
+const builtin = @import("builtin");
 const Allocator = std.mem.Allocator;
 const value_mod = @import("adoc").value;
 const Value = value_mod.Value;
@@ -245,12 +246,21 @@ fn resolvePathValue(a: Allocator, ctx: Ctx, s: []const u8) Error![]const u8 {
     return path_mod.unfrackpath(ctx.path, path, ctx.origin);
 }
 
+/// Portable pid for the `ansible-local-<pid>` prefix: `std.os.linux.getpid()`
+/// is Linux-only (and traps on Windows).
+fn currentPid() u32 {
+    return switch (builtin.os.tag) {
+        .windows => std.os.windows.GetCurrentProcessId(),
+        else => @intCast(std.posix.system.getpid()),
+    };
+}
+
 /// `makedirs_safe(value, 0o700)` + `tempfile.mkdtemp(prefix=ansible-local-<pid>)`
 /// inside it, like ensure_type's tmppath branch.
 fn mkTempDir(a: Allocator, ctx: Ctx, base: []const u8) Error![]const u8 {
     std.Io.Dir.cwd().createDirPath(ctx.path.io, base) catch {};
     var rand_bytes: [8]u8 = undefined;
-    const seed: u64 = (@as(u64, @as(u32, @bitCast(std.os.linux.getpid()))) << 32) ^ 0x9e3779b97f4a7c15;
+    const seed: u64 = (@as(u64, currentPid()) << 32) ^ 0x9e3779b97f4a7c15;
     var prng = std.Random.DefaultPrng.init(seed);
     prng.random().bytes(&rand_bytes);
     var suffix_buf: [17]u8 = undefined;
@@ -260,7 +270,7 @@ fn mkTempDir(a: Allocator, ctx: Ctx, base: []const u8) Error![]const u8 {
         }
         break :blk suffix_buf[0 .. rand_bytes.len * 2];
     };
-    const dir = std.fmt.allocPrint(a, "{s}/ansible-local-{d}{s}", .{ base, std.os.linux.getpid(), suffix }) catch return error.OutOfMemory;
+    const dir = std.fmt.allocPrint(a, "{s}/ansible-local-{d}{s}", .{ base, currentPid(), suffix }) catch return error.OutOfMemory;
     std.Io.Dir.cwd().createDirPath(ctx.path.io, dir) catch return error.OutOfMemory;
     return dir;
 }
