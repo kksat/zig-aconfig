@@ -8,6 +8,7 @@
 //! `ensure_type` casting and choices validation.
 
 const std = @import("std");
+const builtin = @import("builtin");
 const Allocator = std.mem.Allocator;
 const adoc = @import("adoc");
 const Value = adoc.value.Value;
@@ -444,6 +445,10 @@ fn isDir(io: std.Io, path: []const u8) bool {
 }
 
 fn cwdWorldWritable(io: std.Io, cwd: []const u8) bool {
+    // The world-writable check is a POSIX permissions concept; on
+    // Windows `Permissions` models FILE_ATTRIBUTE flags instead of mode
+    // bits, so there is nothing to check.
+    if (builtin.os.tag == .windows) return false;
     const st = std.Io.Dir.cwd().statFile(io, cwd, .{}) catch return false;
     return st.permissions.toMode() & 0o002 != 0;
 }
